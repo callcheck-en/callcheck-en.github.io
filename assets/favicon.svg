@@ -1,1 +1,5 @@
-PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMEUyQzRBIi8+CjxwYXRoIGQ9Ik0xNiAxNGgyNmE3IDcgMCAwIDEgNyA3djEzYTcgNyAwIDAgMS03IDdIMjlsLTkgN3YtN2gtNGE3IDcgMCAwIDEtNy03VjIxYTcgNyAwIDAgMSA3LTdaIiBmaWxsPSIjMTI1OUMzIi8+CjxwYXRoIGQ9Im0yNSAyOCA2IDYgMTEtMTIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#0E2C4A"/>
+<path d="M16 14h26a7 7 0 0 1 7 7v13a7 7 0 0 1-7 7H29l-9 7v-7h-4a7 7 0 0 1-7-7V21a7 7 0 0 1 7-7Z" fill="#1259C3"/>
+<path d="m25 28 6 6 11-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

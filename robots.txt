@@ -1,1 +1,4 @@
-VXNlci1hZ2VudDogKgpBbGxvdzogLwoKU2l0ZW1hcDogaHR0cHM6Ly9jYWxsY2hlY2stZW4uZ2l0aHViLmlvL3NpdGVtYXAueG1sCg==
+User-agent: *
+Allow: /
+
+Sitemap: https://callcheck-en.github.io/sitemap.xml
