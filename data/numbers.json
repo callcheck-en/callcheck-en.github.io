@@ -4612,7 +4612,7 @@
    "alt_numbers": [
     {
      "label": "Montreal area",
-     "number": "1-514-224-7737"
+     "number": "514-224-7737"
     }
    ],
    "faq": [
@@ -5321,7 +5321,7 @@
     },
     {
      "label": "International collect calls",
-     "number": "1-503-401-9991"
+     "number": "503-401-9991"
     }
    ],
    "faq": [
@@ -7283,12 +7283,6 @@
      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-status.html"
     }
    ],
-   "alt_numbers": [
-    {
-     "label": "Passport program",
-     "number": "1-800-567-6868"
-    }
-   ],
    "faq": [
     {
      "q": "What are IRCC's phone hours?",
@@ -7474,7 +7468,7 @@
    "alt_numbers": [
     {
      "label": "Callers outside the U.S.",
-     "number": "1-212-620-3418"
+     "number": "212-620-3418"
     },
     {
      "label": "TTY",
