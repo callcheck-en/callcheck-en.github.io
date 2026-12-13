@@ -493,7 +493,10 @@ def build_number(data: dict, n: dict) -> str:
     base = data["site"]["base_url"]
     root = "../.."
     cat = next(c for c in data["categories"] if c["slug"] == n["category"])
-    related = [x for x in data["numbers"] if x["category"] == n["category"] and x["slug"] != n["slug"]][:4]
+    same_cat = [x for x in data["numbers"] if x["category"] == n["category"] and x["slug"] != n["slug"]]
+    related = ([x for x in same_cat if x["country"] == n["country"]][:4]
+               + [x for x in same_cat if x["country"] != n["country"]])
+    related = related[:4]
 
     hero_reasons = "".join(
         f'<li><span class="reason-no">{i}</span><div><strong>{esc(r["title"])}</strong><p>{esc(r["detail"])}</p></div></li>'

@@ -5,7 +5,7 @@ support number each company or agency publishes, the hours that line is actually
 why it tends to call, how to reach a person, and the impersonation patterns that reuse the
 same brand.
 
-- **50 numbers**, 20 in Canada and 30 in the United States, across seven categories.
+- **84 numbers**, 30 in Canada and 54 in the United States, across seven categories.
 - **5 original guides**: toll-free prefixes, scam vs. legit, CRA/IRS red flags, phone menus,
   and calling back an unknown number.
 - Static site: no framework, no build step at runtime. GitHub Pages serves it from the root.
@@ -24,7 +24,7 @@ python3 build.py
 ```
 
 `build.py` reads `data/numbers.json` and `guides_en.py` and regenerates the home page, category
-pages, 50 number pages, the guide pages, `sitemap.xml`, `robots.txt` and `404.html`.
+pages, 84 number pages, the guide pages, `sitemap.xml`, `robots.txt` and `404.html`.
 
 ## Layout
 
@@ -35,7 +35,7 @@ number/{slug}/             one page per support number
 guide/{slug}/              five guides
 about / contact / terms / privacy / 404
 assets/style.css, app.js   design and the country/category/search filters
-data/numbers.json          the 50 entries
+data/numbers.json          the 84 entries
 guides_en.py               guide copy
 ```
 
