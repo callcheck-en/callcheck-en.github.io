@@ -20,6 +20,19 @@ DATA = ROOT / "data" / "numbers.json"
 SITE_NAME = "CallCheck"
 VERIFIED_ON = "2026-12-13"
 
+# Google Analytics 4 — CallCheck EN property
+GA_MEASUREMENT_ID = "G-N6VDHWW4QX"
+GA_SNIPPET = (
+    "<!-- Google tag (gtag.js): CallCheck EN -->\n"
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID + '"></script>\n'
+    "<script>\n"
+    "window.dataLayer = window.dataLayer || [];\n"
+    "function gtag(){dataLayer.push(arguments);}\n"
+    "gtag('js', new Date());\n"
+    "gtag('config', '" + GA_MEASUREMENT_ID + "');\n"
+    "</script>"
+)
+
 COUNTRY_LABEL = {"US": "United States", "CA": "Canada"}
 COUNTRY_FLAG = {"US": "🇺🇸", "CA": "🇨🇦"}
 
@@ -205,6 +218,7 @@ def page(title: str, description: str, root: str, body: str, data: dict,
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="robots" content="index,follow">
+{GA_SNIPPET}
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CallCheck">
