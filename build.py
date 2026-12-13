@@ -103,7 +103,7 @@ def load() -> dict:
         n["category_name"] = next(c["name"] for c in data["categories"] if c["slug"] == n["category"])
         n["country_label"] = COUNTRY_LABEL[n["country"]]
         n["country_flag"] = COUNTRY_FLAG[n["country"]]
-        n["verdict"] = VERDICT[n["category"]]
+        n["verdict"] = n.get("verdict") or VERDICT[n["category"]]
         n["verdict_detail"] = (
             f"{n['name']} prints this number on its own contact page, so the line is a real support line "
             "and an inbound call from it can be genuine. Caller ID can still be spoofed: if you were not "

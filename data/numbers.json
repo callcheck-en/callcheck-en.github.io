@@ -4978,7 +4978,8 @@
     "refund",
     "scam",
     "support"
-   ]
+   ],
+   "verdict": "Yes, but the app chat is safer"
   },
   {
    "slug": "charles-schwab-1-800-435-4000",
@@ -5076,7 +5077,8 @@
     "transfer",
     "trading",
     "client service"
-   ]
+   ],
+   "verdict": "Yes, using the number on your statement"
   },
   {
    "slug": "navy-federal-1-888-842-6328",
