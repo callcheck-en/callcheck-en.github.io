@@ -94,7 +94,7 @@ def load() -> dict:
         n["verdict_detail"] = (
             f"{n['name']} prints this number on its own contact page, so the line is a real support line "
             "and an inbound call from it can be genuine. Caller ID can still be spoofed: if you were not "
-            "expecting contact, ignore any payment request or link and reach the company through the routes below."
+            f"expecting contact, ignore any payment request or link and reach {n['name']} through the official routes below."
         )
     return data
 
@@ -241,7 +241,7 @@ def number_card(n: dict, root: str, cat: dict) -> str:
     search = " ".join([n["name"], n["number"], n["digits"], n["category_name"],
                        n["country_label"], " ".join(n.get("keywords", []))])
     return f"""<a class="num-card" href="{root}/{path_for(n['slug'])}index.html" data-search="{esc(search)}" data-cat="{n['category']}" data-country="{n['country']}">
-  <span class="num-card-cat"><span class="flag" aria-hidden="true">{n['country_flag']}</span>{icon(cat['icon'], 'ico ico-sm')}{esc(n['category_name'])}</span>
+  <span class="num-card-cat">{icon(cat['icon'], 'ico ico-sm')}{esc(n['category_name'])}</span>
   <strong class="num-card-name">{esc(n['name'])}</strong>
   <span class="num-card-phone">{esc(local_number(n['number']))}</span>
   <span class="num-card-desc">{esc(n['tagline'])}</span>
@@ -466,7 +466,7 @@ def build_category(data: dict, cat: dict) -> str:
 
 def hours_table(n: dict) -> str:
     h = n["hours"]
-    rows = [("Mon–Fri", h["weekday"]), ("Saturday", h["saturday"]), ("Sunday", h["sunday"])]
+    rows = [("Weekdays", h["weekday"]), ("Saturday", h["saturday"]), ("Sunday", h["sunday"])]
     cells = ""
     for k, v in rows:
         cls = ' class="unknown"' if v.startswith("Check official site") else ""
@@ -660,8 +660,8 @@ def build_number(data: dict, n: dict) -> str:
         <p class="aside-title">At a glance</p>
         <dl class="fact-list">
           <div><dt>Official number</dt><dd><a href="tel:{esc(n['tel'])}">{esc(n['number'])}</a></dd></div>
-          <div><dt>Country</dt><dd>{n['country_flag']} {esc(n['country_label'])}</dd></div>
-          <div><dt>Mon–Fri</dt><dd{wd_cls}>{esc(n['hours']['weekday'])}</dd></div>
+          <div><dt>Country</dt><dd>{esc(n['country_label'])}</dd></div>
+          <div><dt>Weekdays</dt><dd{wd_cls}>{esc(n['hours']['weekday'])}</dd></div>
           <div><dt>Saturday</dt><dd{sat_cls}>{esc(n['hours']['saturday'])}</dd></div>
           <div><dt>Sunday</dt><dd{sun_cls}>{esc(n['hours']['sunday'])}</dd></div>
           <div><dt>Verified</dt><dd>{fmt_date(VERIFIED_ON)}</dd></div>
