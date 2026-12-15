@@ -47,6 +47,12 @@ def digits_of(number: str) -> str:
     return re.sub(r"\D", "", number)
 
 
+def national_digits(number: str) -> str:
+    """1-800-829-1040 -> 8008291040: the ten digits a North American number is matched on."""
+    d = digits_of(number)
+    return d[1:] if len(d) == 11 and d.startswith("1") else d
+
+
 def fmt_date(iso: str) -> str:
     y, m, d = iso.split("-")
     months = ["", "January", "February", "March", "April", "May", "June",
@@ -245,21 +251,56 @@ def page(title: str, description: str, root: str, body: str, data: dict,
 
 
 def verified_badge() -> str:
+    # "Not a Scam" alone let a spoofed IRS call read as reassurance: the badge says
+    # the number is published by the brand, and that caller ID can still be faked.
     return ('<span class="badge badge-verified">'
             '<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
             'stroke-linecap="round" stroke-linejoin="round"><path d="m5 10.4 3.2 3.2L15 6.8"/></svg>'
-            'Verified Official Number<span class="badge-sep">·</span>Not a Scam</span>')
+            '<span>Verified Official Line<span class="badge-sep">·</span>'
+            'Scammers Can Fake Caller ID</span></span>')
 
 
 def number_card(n: dict, root: str, cat: dict) -> str:
-    search = " ".join([n["name"], n["number"], n["digits"], n["category_name"],
+    nat = national_digits(n["number"])
+    search = " ".join([n["name"], n["number"], n["digits"], nat, n["category_name"],
                        n["country_label"], " ".join(n.get("keywords", []))])
-    return f"""<a class="num-card" href="{root}/{path_for(n['slug'])}index.html" data-search="{esc(search)}" data-cat="{n['category']}" data-country="{n['country']}">
+    return f"""<a class="num-card" href="{root}/{path_for(n['slug'])}index.html" data-search="{esc(search)}" data-cat="{n['category']}" data-country="{n['country']}" data-digits="{nat}" data-name="{esc(n['name'])}" data-phone="{esc(local_number(n['number']))}">
   <span class="num-card-cat">{icon(cat['icon'], 'ico ico-sm')}{esc(n['category_name'])}</span>
   <strong class="num-card-name">{esc(n['name'])}</strong>
   <span class="num-card-phone">{esc(local_number(n['number']))}</span>
   <span class="num-card-desc">{esc(n['tagline'])}</span>
   <span class="num-card-go">Official number &amp; hours<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>"""
+
+
+def other_number_rows(data: dict) -> list[tuple[dict, dict, str]]:
+    """Every number in a detail page's "Other numbers" box, deduplicated by digits.
+
+    A number that is already a listing of its own is skipped, and so is a repeat that
+    several pages print (the first page in the data keeps the card).
+    """
+    seen = {national_digits(n["number"]) for n in data["numbers"]}
+    rows = []
+    for n in data["numbers"]:
+        for a in n.get("alt_numbers") or []:
+            nat = national_digits(a["number"])
+            if not nat or nat in seen:
+                continue
+            seen.add(nat)
+            rows.append((n, a, nat))
+    return rows
+
+
+def other_number_card(n: dict, a: dict, nat: str, root: str, cat: dict) -> str:
+    shown = local_number(a["number"])
+    search = " ".join([n["name"], a["label"], a["number"], "1" + nat, nat,
+                       "other number", n["category_name"], n["country_label"]])
+    return f"""<a class="num-card num-card-other" href="{root}/{path_for(n['slug'])}index.html#other-numbers" data-search="{esc(search)}" data-cat="{n['category']}" data-country="{n['country']}" data-digits="{nat}" data-name="{esc(n['name'])}" data-phone="{esc(shown)}" data-other="1">
+  <span class="num-card-cat">{icon(cat['icon'], 'ico ico-sm')}Other number &middot; {esc(n['category_name'])}</span>
+  <strong class="num-card-name">{esc(n['name'])} &mdash; {esc(a['label'])}</strong>
+  <span class="num-card-phone">{esc(shown)}</span>
+  <span class="num-card-desc">{esc(a['label'])} line, printed on the {esc(n['name'])} page along with the main support number.</span>
+  <span class="num-card-go">Opens the {esc(n['name'])} page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></span>
 </a>"""
 
 
@@ -304,7 +345,14 @@ def build_index(data: dict) -> str:
     root = "."
     cat_map = {c["slug"]: c for c in data["categories"]}
     popular = [n for n in data["numbers"] if n.get("popular")][:6]
-    all_cards = "".join(number_card(n, root, cat_map[n["category"]]) for n in data["numbers"])
+    other_by_slug: dict[str, list[tuple[dict, str]]] = {}
+    for n, a, nat in other_number_rows(data):
+        other_by_slug.setdefault(n["slug"], []).append((a, nat))
+    all_cards = ""
+    for n in data["numbers"]:
+        all_cards += number_card(n, root, cat_map[n["category"]])
+        for a, nat in other_by_slug.get(n["slug"], []):
+            all_cards += other_number_card(n, a, nat, root, cat_map[n["category"]])
 
     check_steps = [
         ("1", "Don't call back yet",
@@ -374,10 +422,29 @@ def build_index(data: dict) -> str:
     {country_chips(data)}
     {chips(data)}
     <p class="result-line" id="result-line" aria-live="polite">Showing all {len(data['numbers'])} numbers</p>
+    <div class="lookalike" id="lookalike" hidden>
+      <p class="lookalike-kicker">One digit away from an official number</p>
+      <p class="lookalike-title" id="lookalike-title"></p>
+      <p class="lookalike-body" id="lookalike-body"></p>
+      <div class="lookalike-actions">
+        <a class="btn btn-navy" id="lookalike-official" href="{root}/index.html">Open the official entry</a>
+        <a class="btn btn-ghost" href="{root}/guide/scam-vs-legit/index.html">How to spot a lookalike call</a>
+      </div>
+    </div>
     <div class="num-grid" id="num-grid">
       {all_cards}
     </div>
-    <p class="empty" id="empty" hidden>No match. Try fewer digits, or the brand name instead of the number.</p>
+    <div class="empty" id="empty" hidden>
+      <p class="empty-lead" id="empty-lead">No match. Try fewer digits, or the brand name instead of the number.</p>
+      <div class="unlisted" id="unlisted" hidden>
+        <p class="unlisted-title">Not a verified official line (which does not mean it's safe)</p>
+        <p class="unlisted-body">No number we list matches this one. That is not a clean bill of health: a number no company or agency publishes is exactly where lookalike and spoofed-caller-ID scams sit. Check it yourself before you call back.</p>
+        <div class="unlisted-actions">
+          <a class="btn btn-navy" href="{root}/guide/missed-call-steps/index.html">Run the five-step check</a>
+          <a class="btn btn-ghost" id="suggest-btn" href="{root}/contact.html">Suggest this number</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -685,7 +752,7 @@ def build_number(data: dict, n: dict) -> str:
         </dl>
         <a class="btn btn-navy btn-block" href="tel:{esc(n['tel'])}">Call official number</a>
       </div>
-      {'<div class="aside-card"><p class="aside-title">Other numbers</p><ul class="alt-list">' + alt + "</ul></div>" if alt else ''}
+      {'<div class="aside-card" id="other-numbers"><p class="aside-title">Other numbers</p><ul class="alt-list">' + alt + '</ul><p class="alt-note">Also printed on the ' + esc(n['name']) + ' page, each for a specific department. Searchable from the <a href="' + root + '/index.html#numbers">number lookup</a> too.</p></div>' if alt else ''}
       <div class="aside-card">
         <p class="aside-title">More in {esc(cat['name'])}</p>
         <div class="mini-grid one">{related_html}</div>
@@ -801,6 +868,11 @@ def build_contact(data: dict) -> str:
   <div class="wrap narrow prose">
     <h2>Email</h2>
     <p>Write to <a href="mailto:hello@harutest.com">hello@harutest.com</a>. A short subject line speeds things up: <strong>[Correction] Rogers billing hours</strong>, <strong>[Question] IRS line</strong>, <strong>[Partnership]</strong>.</p>
+    <div class="suggest-box" id="suggest" hidden>
+      <p class="suggest-title">Number you picked from the lookup</p>
+      <p class="suggest-body">You are suggesting <strong id="suggest-number"></strong>. Tell us what it is: the company or agency it belongs to, and the page on their own site where the number is printed. If it turns out to be a scam number, say so instead and we will warn about it.</p>
+      <a class="btn btn-navy" id="suggest-mail" href="mailto:hello@harutest.com">Email this suggestion</a>
+    </div>
     <h2>What to include in a correction</h2>
     <ul class="prose-list">
       <li>The page address (URL) or the brand and number you are writing about.</li>
