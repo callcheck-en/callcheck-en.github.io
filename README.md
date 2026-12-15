@@ -6,8 +6,12 @@ why it tends to call, how to reach a person, and the impersonation patterns that
 same brand.
 
 - **84 numbers**, 30 in Canada and 54 in the United States, across seven categories.
-- **5 original guides**: toll-free prefixes, scam vs. legit, CRA/IRS red flags, phone menus,
-  and calling back an unknown number.
+- **12 original guides**: toll-free prefixes, scam vs. legit, CRA/IRS red flags, phone menus,
+  calling back an unknown number, reporting scams, blocking robocalls, delivery and bank
+  smishing, unknown area codes, call timing, billing disputes and caller ID spoofing.
+- Each number page adds a **calling-time block**: the sector pattern for quiet and busy
+  windows (labelled as a tendency, never as a published wait time), one note about that
+  line's own queue, three practical tips and links to the guides that cover it.
 - Static site: no framework, no build step at runtime. GitHub Pages serves it from the root.
 
 ## How the data is checked
@@ -32,11 +36,12 @@ pages, 84 number pages, the guide pages, `sitemap.xml`, `robots.txt` and `404.ht
 index.html                 home + search
 category/{slug}/           seven category listings
 number/{slug}/             one page per support number
-guide/{slug}/              five guides
+guide/{slug}/              twelve guides
 about / contact / terms / privacy / 404
 assets/style.css, app.js   design and the country/category/search filters
-data/numbers.json          the 84 entries
-guides_en.py               guide copy
+data/numbers.json          the 84 entries, each with hours, menu notes and a timing block
+guides_en.py               guide copy (first batch)
+guides_en_extra.py         guide copy (second batch)
 ```
 
 ## Disclaimer

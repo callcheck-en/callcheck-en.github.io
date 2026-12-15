@@ -42,6 +42,14 @@ GUIDES = [
                 "If the number is a premium-rate 900 line, do not call back at all: there is no legitimate reason for a bank, airline or government agency to call you from one. If the number is a lookalike 8xx that is not actually toll-free, treat it as an unknown local caller and let it ring out unless you were expecting a call.",
             ]),
         ],
+        "related": [
+            {"slug": "irs-1-800-829-1040", "label": "IRS 1-800-829-1040", "note": "Toll-free agency line"},
+            {"slug": "cra-1-800-959-8281", "label": "CRA 1-800-959-8281", "note": "Canadian toll-free enquiries"},
+            {"slug": "ssa-1-800-772-1213", "label": "SSA 1-800-772-1213", "note": "Federal benefit line"},
+            {"slug": "medicare-1-800-633-4227", "label": "Medicare 1-800-633-4227", "note": "24-hour agency line"},
+            {"slug": "usps-1-800-275-8777", "label": "USPS 1-800-275-8777", "note": "24-hour national line"},
+            {"slug": "canada-post-1-866-607-6301", "label": "Canada Post 1-866-607-6301", "note": "Canadian toll-free support"},
+        ],
     },
     {
         "slug": "scam-vs-legit",
@@ -76,6 +84,14 @@ GUIDES = [
                 "Reporting does not usually recover money, but it does feed the pattern data that regulators use to shut numbers down, and it gives you a case reference if the same caller tries again.",
             ]),
         ],
+        "related": [
+            {"slug": "chase-1-800-935-9935", "label": "Chase 1-800-935-9935", "note": "Separate fraud option"},
+            {"slug": "apple-support-us-1-800-275-2273", "label": "Apple Support 1-800-275-2273", "note": "Commonly spoofed brand"},
+            {"slug": "amazon-us-1-888-280-4331", "label": "Amazon 1-888-280-4331", "note": "Order and refund calls"},
+            {"slug": "canada-post-1-866-607-6301", "label": "Canada Post 1-866-607-6301", "note": "Parcel impersonation"},
+            {"slug": "irs-1-800-829-1040", "label": "IRS 1-800-829-1040", "note": "Tax agency impersonation"},
+            {"slug": "rbc-1-800-769-2511", "label": "RBC 1-800-769-2511", "note": "Bank fraud and lost cards"},
+        ],
     },
     {
         "slug": "cra-irs-scams",
@@ -109,12 +125,18 @@ GUIDES = [
             ]),
             ("The details that give a fake call away", [
                 "Scam scripts reuse the same handful of tells. The caller cannot give a case or notice number that matches anything you have received. The number they ask you to call back is different from the one on the agency website. The deadline is measured in hours, not weeks. Payment goes to a name that is not a government entity. They ask you to keep the call secret, or to stay on the line while you go to the bank.",
-                "A genuine agent will slow down, will refer to documents you recognise, and will never object to you hanging up and calling the published line. Use that. Look up the CRA at 1-800-959-8281 or the IRS at 1-800-829-1040 yourself and ask whether the call was real.",
+                "A genuine agent will slow down, will refer to documents you recognise, and will never object to you hanging up and calling the published line. Use that. Look up the CRA at [[1-800-959-8281|number/cra-1-800-959-8281]] or the IRS at [[1-800-829-1040|number/irs-1-800-829-1040]] yourself and ask whether the call was real.",
             ]),
             ("If you already gave information", [
                 "Act in order of reversibility. If money moved, call your bank immediately and ask for a recall or a fraud report. If card details were shared, cancel and replace the card. If a Social Insurance Number or Social Security number was disclosed, contact the CRA or SSA and ask what monitoring is available, and consider a credit freeze or fraud alert with the credit bureaus. Change any password that was read out, and enable two-factor authentication where it is offered.",
                 "Then report it. In Canada, the Canadian Anti-Fraud Centre takes the report; in the United States, the FTC and the Treasury Inspector General for Tax Administration handle IRS impersonation. Keep the phone number, the time and any reference the caller gave you while it is fresh.",
             ]),
+        ],
+        "related": [
+            {"slug": "cra-1-800-959-8281", "label": "CRA 1-800-959-8281", "note": "Individual tax enquiries"},
+            {"slug": "irs-1-800-829-1040", "label": "IRS 1-800-829-1040", "note": "Individual tax questions"},
+            {"slug": "service-canada-1-800-622-6232", "label": "Service Canada 1-800-622-6232", "note": "Benefits and SIN"},
+            {"slug": "ssa-1-800-772-1213", "label": "SSA 1-800-772-1213", "note": "Social Security numbers"},
         ],
     },
     {
@@ -148,6 +170,14 @@ GUIDES = [
                 "If an assistant claims to need remote access to your device, that is not an assistant — it is a scam. Hang up and dial the published number again.",
             ]),
         ],
+        "related": [
+            {"slug": "ircc-1-888-242-2100", "label": "IRCC 1-888-242-2100", "note": "Agent queue, 8 hours"},
+            {"slug": "medicare-1-800-633-4227", "label": "Medicare 1-800-633-4227", "note": "24-hour agency line"},
+            {"slug": "uscis-1-800-375-5283", "label": "USCIS 1-800-375-5283", "note": "Automated system first"},
+            {"slug": "tangerine-bank-1-888-826-4374", "label": "Tangerine 1-888-826-4374", "note": "Publishes wait estimates"},
+            {"slug": "pnc-bank-1-888-762-2265", "label": "PNC 1-888-762-2265", "note": "Voice prompts, no keys"},
+            {"slug": "navy-federal-1-888-842-6328", "label": "Navy Federal 1-888-842-6328", "note": "Spoken department routing"},
+        ],
     },
     {
         "slug": "missed-call-steps",
@@ -180,5 +210,20 @@ GUIDES = [
                 "The routine above takes about two minutes and works for every unknown number. The most valuable part is the least exciting: checking the organisation's own contact page before dialling. That single step defeats most impersonation, because a fake call almost never matches the digits on the real website.",
             ]),
         ],
+        "related": [
+            {"slug": "canada-post-1-866-607-6301", "label": "Canada Post 1-866-607-6301", "note": "Delivery calls that are real"},
+            {"slug": "ups-1-800-742-5877", "label": "UPS 1-800-742-5877", "note": "Tracking and holds"},
+            {"slug": "usps-1-800-275-8777", "label": "USPS 1-800-275-8777", "note": "Missing package claims"},
+            {"slug": "rogers-1-888-764-3771", "label": "Rogers 1-888-764-3771", "note": "Billing and account"},
+            {"slug": "att-1-800-331-0500", "label": "AT&T 1-800-331-0500", "note": "Wireless support"},
+            {"slug": "chase-1-800-935-9935", "label": "Chase 1-800-935-9935", "note": "Card and fraud line"},
+        ],
     },
 ]
+
+# Second batch: practical North American guides (reporting, blocking, smishing,
+# area codes, call timing, billing, spoofing). Kept in guides_en_extra.py so the
+# first five stay easy to diff.
+from guides_en_extra import NEW_GUIDES as _NEW_GUIDES  # noqa: E402
+
+GUIDES = GUIDES + _NEW_GUIDES

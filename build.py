@@ -43,6 +43,33 @@ def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
 
+INLINE_LINK_RE = re.compile(r"\[\[([^\]|]+)\|([^\]]+)\]\]")
+
+
+def rich(text: str, root: str) -> str:
+    """Turn [[visible text|path]] in the guide copy into an internal link.
+
+    The copy stays plain text in guides_en*.py and only the places that need a
+    link carry this markup, so no HTML ends up in the prose.
+    """
+    out = []
+    last = 0
+    for m in INLINE_LINK_RE.finditer(text):
+        out.append(esc(text[last:m.start()]))
+        label = esc(m.group(1).strip())
+        target = m.group(2).strip()
+        if target.startswith("http"):
+            out.append(f'<a href="{esc(target)}" target="_blank" rel="noopener noreferrer">{label}</a>')
+        else:
+            href = f"{root}/{target.lstrip('/')}"
+            if not href.endswith("index.html"):
+                href = href.rstrip("/") + "/index.html"
+            out.append(f'<a href="{esc(href)}">{label}</a>')
+        last = m.end()
+    out.append(esc(text[last:]))
+    return "".join(out)
+
+
 def digits_of(number: str) -> str:
     return re.sub(r"\D", "", number)
 
@@ -88,6 +115,38 @@ def phone_html(number: str) -> str:
     parts = number.split("-")
     return '<span class="pd">-</span>'.join(esc(p) for p in parts)
 
+
+# Timing copy. Nothing here claims to be a company's published wait time: the
+# quiet and busy windows are sector patterns, and each entry adds one note that
+# is specific to that line. Where an organisation does publish a number (the IRS
+# wait by season, the CRA redirect at 30 minutes), the entry says so.
+BUSY_BY_CATEGORY = {
+    "banks-cards": "In banking the queue also tracks the calendar: statement and payment dates, "
+                   "month-end, and the first business day after a long weekend, when failed payments "
+                   "and declined cards all land on the same desk.",
+    "telecom": "Billing-cycle days, the start of a promotional period, the week a new device launches, "
+               "and the morning after a regional outage all fill this queue faster than an ordinary day.",
+    "shipping": "The weeks before major holidays, the morning after a delivery exception, and the midday "
+                "window when drivers post new scan events are the heaviest periods for any carrier line.",
+    "tech-shopping": "Sale events (Black Friday, Boxing Day, Prime Day), the days after a launch, and the week "
+                     "after a warehouse or carrier delay are when this kind of queue doubles.",
+    "airlines-auto": "Airline queues follow operations rather than office hours: the six hours after a hub "
+                     "disruption are the worst possible time to call, and the morning of a fare sale is the second worst.",
+    "insurance": "The morning after a storm or a freeze, month-end renewals and the start of a policy term "
+                 "concentrate calls; claims lines stay open later than policy lines for exactly that reason.",
+    "government-tax": "Filing season, benefit payment dates, the days before a program deadline and the first "
+                      "week of a month are when government lines run longest; Monday and Tuesday are the heaviest weekdays.",
+}
+
+GUIDES_FOR_CATEGORY = {
+    "banks-cards": ["best-times-to-call", "billing-dispute-prep"],
+    "telecom": ["block-robocalls", "best-times-to-call"],
+    "shipping": ["delivery-bank-smishing", "best-times-to-call"],
+    "tech-shopping": ["delivery-bank-smishing", "billing-dispute-prep"],
+    "airlines-auto": ["best-times-to-call", "skip-hold-times"],
+    "insurance": ["best-times-to-call", "scam-vs-legit"],
+    "government-tax": ["best-times-to-call", "report-scam-calls"],
+}
 
 VERDICT = {
     "government-tax": "Only through the official number",
@@ -468,7 +527,7 @@ def build_index(data: dict) -> str:
         <p class="kicker">Guides</p>
         <h2>How these calls actually work</h2>
       </div>
-      <p class="section-desc">Five plain-English guides: prefixes, scams, tax calls, phone menus and call-backs.</p>
+      <p class="section-desc">{len(GUIDES)} plain-English guides: prefixes, scams, tax calls, phone menus, call-backs, reporting, blocking, smishing, timing and billing.</p>
     </div>
     <div class="guide-grid">{''.join(guide_card(g, root) for g in GUIDES)}</div>
   </div>
@@ -543,6 +602,59 @@ def build_category(data: dict, cat: dict) -> str:
     title = f"{cat['name']} phone numbers — official support lines | CallCheck"
     desc = f"{cat['description']}. {len(items)} verified US and Canadian support numbers with hours, call reasons and scam warnings."
     return page(title, desc, root, body, data, f"{base}/category/{cat['slug']}/", "", "page-cat")
+
+
+def timing_block(n: dict, cat: dict, root: str) -> str:
+    """Where the queue is quiet, plus the tips specific to this line.
+
+    The quiet and busy rows are labelled as a sector tendency on the page, because
+    they are not this company's published wait times. The per-entry note and tips
+    come from the entry's own documented channels and menu behaviour.
+    """
+    wd = n["hours"]["weekday"]
+    rows = []
+    if wd.startswith("24 hours"):
+        rows.append(("Quietest", "A line that answers around the clock, so the hour matters less than at an "
+                                 "office-hours line. Staffing is thinner overnight and more of the work is handled by "
+                                 "recordings, so a weekday between mid-morning and late afternoon is still the best "
+                                 "chance of speaking to a person."))
+    else:
+        rows.append(("Quietest", "Tuesday to Thursday, mid-morning or early afternoon in the organisation's own time "
+                                 "zone (roughly 10 to 11 a.m. and 2 to 4 p.m.), is the calmest stretch at call centres "
+                                 "in this sector."))
+    rows.append(("Busiest", "Monday morning, the first hour after the line opens, and lunchtime. "
+                            + BUSY_BY_CATEGORY.get(cat["slug"], "")))
+    if wd.startswith("Check official site"):
+        rows.append(("Hours", "This company does not publish call-centre hours for this number, so the queue "
+                              "cannot be predicted with any confidence and the windows below are sector pattern only."))
+    timing = n.get("timing") or {}
+    if timing.get("note"):
+        rows.append(("This line", timing["note"]))
+
+    rows_html = "".join(
+        f'<div class="timing-row"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in rows
+    )
+    tips = timing.get("tips") or []
+    tips_html = ""
+    if tips:
+        tips_html = ('<h3>Three things that shorten this call</h3><ul class="prose-list">'
+                     + "".join(f"<li>{esc(t)}</li>" for t in tips) + "</ul>")
+    guide_links = [g for g in GUIDES if g["slug"] in GUIDES_FOR_CATEGORY.get(cat["slug"], [])]
+    links_html = ""
+    if guide_links:
+        links_html = ('<p class="hours-note">Related guides: '
+                      + " · ".join(
+                          f'<a href="{root}/guide/{g["slug"]}/index.html">{esc(g["title"])}</a>'
+                          for g in guide_links)
+                      + ".</p>")
+    return f"""<section class="content-block" id="timing">
+        <h2>Calling at the right time</h2>
+        <dl class="timing-box">{rows_html}</dl>
+        <p class="hours-note">Quiet and busy windows are a general tendency across call centres in this sector, not
+        wait times that {esc(n['name'])} publishes. The hours table above is the published schedule; this is judgement.</p>
+        {tips_html}
+        {links_html}
+      </section>"""
 
 
 def hours_table(n: dict) -> str:
@@ -705,6 +817,8 @@ def build_number(data: dict, n: dict) -> str:
         <h2>Official hours</h2>
         {hours_table(n)}
       </section>
+
+      {timing_block(n, cat, root)}
 
       <section class="content-block" id="human">
         <h2>How to reach a human</h2>
@@ -946,7 +1060,7 @@ def build_guide_index(data: dict) -> str:
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">CallCheck</a><span>/</span><span>Guides</span></nav>
     <p class="kicker">Guides</p>
     <h1>Reading a phone number properly</h1>
-    <p class="page-sub">What the toll-free prefixes mean, how a real support call differs from a scam, what tax agencies never ask for, how to get past a phone menu, and what to do before calling an unknown number back.</p>
+    <p class="page-sub">Twelve plain-English guides: what the toll-free prefixes mean, how a real support call differs from a scam, what tax agencies never ask for, how to get past a phone menu, how to report and block unwanted calls, when a queue is shortest, and how to prepare a billing dispute.</p>
   </div>
 </section>
 <section class="section">
@@ -956,20 +1070,37 @@ def build_guide_index(data: dict) -> str:
 </section>
 </main>"""
     title = "Phone number and missed-call guides | CallCheck"
-    desc = "Five guides to toll-free prefixes, spotting a fake support call, CRA and IRS scam red flags, skipping automated menus, and calling back an unknown number safely."
+    desc = ("Twelve guides to toll-free prefixes, spotting a fake support call, CRA and IRS scam red flags, "
+            "reporting and blocking robocalls, delivery and bank smishing, call-centre timing and billing disputes.")
     return page(title, desc, "..", body, data, f"{base}/guide/", "", "page-doc")
 
 
 def build_guide(data: dict, g: dict) -> str:
     base = data["site"]["base_url"]
+    root = "../.."
     sections = ""
     for section in g["sections"]:
         h2, paragraphs = section[0], section[1]
         bullets = section[2] if len(section) > 2 else []
-        body = "".join(f"<p>{esc(p)}</p>" for p in paragraphs)
+        body = "".join(f"<p>{rich(p, root)}</p>" for p in paragraphs)
         if bullets:
-            body += '<ul class="prose-list">' + "".join(f"<li>{esc(b)}</li>" for b in bullets) + "</ul>"
+            body += '<ul class="prose-list">' + "".join(f"<li>{rich(b, root)}</li>" for b in bullets) + "</ul>"
         sections += f"<h2>{esc(h2)}</h2>{body}"
+    related = ""
+    if g.get("related"):
+        cards = "".join(
+            f'<a class="mini-link" href="{root}/number/{r["slug"]}/index.html"><span>{esc(r["label"])}</span><strong>{esc(r["note"])}</strong></a>'
+            for r in g["related"]
+        )
+        related = f"""<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="kicker">Numbers in this guide</p><h2>Official lines mentioned above</h2></div>
+      <p class="section-desc">Each page gives the published number, the hours it is answered and the reasons that line calls.</p>
+    </div>
+    <div class="mini-grid">{cards}</div>
+  </div>
+</section>"""
     others = "".join(
         f'<a class="mini-link" href="../{o["slug"]}/index.html"><span>{esc(o["title"])}</span><strong>{esc(o["kicker"])}</strong></a>'
         for o in GUIDES if o["slug"] != g["slug"]
@@ -989,6 +1120,7 @@ def build_guide(data: dict, g: dict) -> str:
     <p class="hours-note">Written from the agencies' and companies' published procedures and updated {fmt_date(g['updated'])}. Numbers and hours change, so check the official page for the organisation you are dealing with before you rely on a detail here. Start from the <a href="../../index.html#numbers">number lookup</a> if you have a specific number to check.</p>
   </div>
 </section>
+{related}
 <section class="section section-alt">
   <div class="wrap">
     <div class="section-head">

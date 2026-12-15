@@ -162,7 +162,15 @@
     "CCB",
     "scam"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "The CRA diverts callers to its automated line when average waits pass about 30 minutes, so a recording at peak times is normal and not a sign that the number is fake.",
+    "tips": [
+     "Sign in to My Account first: refund status, notices and proof of income are there without a queue.",
+     "Have your SIN, date of birth and the notice or return you are calling about in front of you; the agent cannot open the file without them.",
+     "If you only need refund status or a balance, the automated options answer faster than an agent and run from 6 a.m. to 3 a.m. ET."
+    ]
+   }
   },
   {
    "slug": "service-canada-1-800-622-6232",
@@ -251,7 +259,15 @@
     "passport",
     "government of Canada"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "One number covers every federal program, so the queue depends on which program you name rather than on the hour; Employment Insurance and pension calls spike at the start of a benefit cycle.",
+    "tips": [
+     "Use My Service Canada Account for EI reports, CPP statements and SIN confirmation; the phone line is the fallback.",
+     "Say the program name when the recording asks (Employment Insurance, CPP, OAS, SIN) instead of waiting for a general agent.",
+     "Avoid the first days after a benefit payment date, when the EI and pension queues are longest."
+    ]
+   }
   },
   {
    "slug": "rogers-1-888-764-3771",
@@ -340,7 +356,15 @@
     "MyRogers",
     "technician"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Rogers answers billing and account questions Monday to Saturday, and the queue is heaviest in the days after a bill cycle date and during a network outage.",
+    "tips": [
+     "Have your Rogers number and account PIN ready; the agent cannot discuss the account without them.",
+     "Check the bill and the outage status in the MyRogers app first: both answer most 'why did this charge appear' questions.",
+     "Dial 611 from the Rogers phone if you can, which skips the toll-free number-entry step."
+    ]
+   }
   },
   {
    "slug": "bell-1-800-667-0123",
@@ -438,7 +462,15 @@
     "MyBell",
     "611"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Bell's consumer queue runs on weekdays only, so weekend problems collect into Monday morning.",
+    "tips": [
+     "Dial *611 from a Bell mobile, or #321 for prepaid, to skip the toll-free menu.",
+     "MyBell shows the current bill, usage and pending changes; screenshot it before calling so the agent sees what you saw.",
+     "Have your account number and one verification detail ready before choosing the billing option."
+    ]
+   }
   },
   {
    "slug": "telus-1-866-558-2273",
@@ -532,7 +564,15 @@
     "611",
     "My TELUS"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "TELUS does not publish call-centre hours for this line, so timing cannot be predicted; confirm the line is open on telus.com before dialling.",
+    "tips": [
+     "Start in the TELUS app or My TELUS for billing and plan changes, where the answer needs no queue.",
+     "For nuisance calls, TELUS publishes a separate fraud and spam reporting path, which is faster than the general queue.",
+     "Have your TELUS number and account PIN ready; the menu asks for both before routing."
+    ]
+   }
   },
   {
    "slug": "fido-1-888-481-3436",
@@ -625,7 +665,15 @@
     "611",
     "prepaid"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "Fido's line is open Monday to Saturday, and Saturdays are quieter but fewer agents can approve a billing adjustment.",
+    "tips": [
+     "Dial 611 from a Fido phone to skip the menu.",
+     "Fido's concern-resolution page sets out the escalation steps; a first call logged there is easier to escalate if the issue repeats.",
+     "Have your Fido number and account details ready; Mandarin and Cantonese support are available if you ask."
+    ]
+   }
   },
   {
    "slug": "td-canada-trust-1-866-222-3456",
@@ -727,7 +775,15 @@
     "EasyWeb",
     "telephone banking"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "A 24-hour phone-banking line, so the gap between quiet and busy hours is narrower than at an office-hours line, and overnight calls reach a smaller team.",
+    "tips": [
+     "Have your card number and telephone banking password ready; the specialist cannot discuss the account without them.",
+     "For balances, transfers and bill payments, the automated phone-banking options finish faster than waiting for a person.",
+     "Report a lost card in the app first if you can: it blocks the card immediately and the call becomes a follow-up."
+    ]
+   }
   },
   {
    "slug": "rbc-1-800-769-2511",
@@ -820,7 +876,15 @@
     "Advice Centre",
     "telephone banking"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "RBC runs this line around the clock, and the automated menu asks for your client card and telephone banking PIN before offering a specialist.",
+    "tips": [
+     "Use the RBC app for balances, e-transfers and card lock; none of those need the queue.",
+     "Have your client card number and telephone banking PIN ready before dialling.",
+     "For fraud, start from the report-fraud page: the card-loss numbers are listed separately and those queues are shorter."
+    ]
+   }
   },
   {
    "slug": "scotiabank-1-800-472-6842",
@@ -917,7 +981,15 @@
     "wealth",
     "iTRADE"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "The same 24-hour number serves everyday banking and investments, and the menu decides which queue you join, so the opening choice matters more than the hour.",
+    "tips": [
+     "Choose the everyday-banking path for card and account issues; the investment prompts lead to a different, slower team.",
+     "The Scotiabank Help Centre covers card lock, e-transfer limits and statement requests without a call.",
+     "Have your card number ready; the menu asks for it before offering services or an advisor."
+    ]
+   }
   },
   {
    "slug": "bmo-1-877-225-5266",
@@ -1008,7 +1080,15 @@
     "GIC",
     "telephone banking"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "BMO's line is open 24 hours, and its chat assistant answers routine account questions immediately, at any hour.",
+    "tips": [
+     "Try BMO Assist chat for balance, transfer and card questions before joining the phone queue.",
+     "Have your card or account number ready for verification.",
+     "Call before 9 a.m. on a weekday for anything that needs an agent to make a change; the queue builds through the afternoon."
+    ]
+   }
   },
   {
    "slug": "cibc-1-800-465-2422",
@@ -1104,7 +1184,15 @@
     "bill payment",
     "bank"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "CIBC's telephone banking runs weekday office hours, so an evening or weekend question waits until Monday.",
+    "tips": [
+     "Register for telephone banking before you need it; CIBC documents the one-time setup and it removes a step from every later call.",
+     "The CIBC app handles card lock, transfers and bill payments outside these hours.",
+     "Monday morning after a statement date is the worst window; mid-week mid-morning is the calmest."
+    ]
+   }
   },
   {
    "slug": "canada-post-1-866-607-6301",
@@ -1192,7 +1280,15 @@
     "claim",
     "customs"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "The line runs 7 a.m. to 11 p.m. Eastern on weekdays, and the automated system asks for the tracking number before anything else.",
+    "tips": [
+     "Enter the tracking number when asked: it answers delivery status, delay and pickup questions without an agent.",
+     "Check the tracking page first; a parcel scanned today usually shows its next step there.",
+     "For a missing or damaged parcel, have the tracking number, the sender's details and the delivery address ready before choosing claims."
+    ]
+   }
   },
   {
    "slug": "purolator-1-888-744-7123",
@@ -1280,7 +1376,15 @@
     "customs",
     "claim"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "Purolator answers 7 a.m. to 9 p.m. on weekdays and asks for the tracking or account number before routing.",
+    "tips": [
+     "Enter the tracking number at the prompt to get status and reschedule options without waiting.",
+     "Business accounts have a separate depot contact; using it avoids the consumer queue entirely.",
+     "Have the tracking number and the pickup address ready if you are chasing a failed delivery attempt."
+    ]
+   }
   },
   {
    "slug": "air-canada-1-888-247-2262",
@@ -1367,7 +1471,15 @@
     "baggage",
     "rebooking"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Air Canada's line is open 24 hours, but the queue reacts to weather and cancellations rather than to the clock: the hours after a mass cancellation are the worst possible time to call.",
+    "tips": [
+     "Use the Air Canada app or aircanada.com to change or cancel: the airline states that some booking functions are not available to call-centre agents.",
+     "Have the booking reference and Aeroplan number ready; agents verify the reservation before discussing changes.",
+     "During a disruption, check the travel advisory page first, because it often rebooks automatically and saves the call."
+    ]
+   }
   },
   {
    "slug": "westjet-1-888-937-8538",
@@ -1454,7 +1566,15 @@
     "Rewards",
     "cancellation"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "A 24-hour line that separates new bookings from existing trips, so the first prompt decides your wait.",
+    "tips": [
+     "Say 'existing booking' first; the new-sales queue is a deliberately separate team.",
+     "Have the reservation code, WestJet Rewards ID and traveller names ready.",
+     "For schedule changes WestJet emails the options; check the email before joining the queue."
+    ]
+   }
   },
   {
    "slug": "enbridge-gas-1-866-763-5427",
@@ -1542,7 +1662,15 @@
     "utility",
     "smell gas"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "This is an emergency dispatch line, not a billing queue, so there is no good or bad time to call: if you smell gas, call now and state the address and the hazard first.",
+    "tips": [
+     "If you smell gas, leave the building first, then call from outside.",
+     "State the address and the hazard immediately; billing questions belong to the customer-service number on enbridgegas.com.",
+     "Do not work through a menu: say 'emergency' and give the address."
+    ]
+   }
   },
   {
    "slug": "hydro-one-1-888-664-9376",
@@ -1630,7 +1758,15 @@
     "disconnection",
     "power"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "Weekday office hours only, and the queue fills the morning after a storm or after an outage that hit a large area.",
+    "tips": [
+     "Check the outage map before calling about a power cut; restoration estimates are posted there.",
+     "Have your account number ready for billing questions; the menu asks for it first.",
+     "Report an outage through the map or app where available, which leaves the phone line free for safety issues."
+    ]
+   }
   },
   {
    "slug": "costco-canada-1-800-463-3783",
@@ -1717,7 +1853,15 @@
     "costco.ca",
     "order"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "Costco Canada runs an unusually long weekday window, 8 a.m. to 10 p.m., so an evening call is realistic and usually shorter than midday.",
+    "tips": [
+     "Have your membership number ready; the line separates membership questions from online-order questions.",
+     "For a Costco.ca order, check the order status in your account first, because the agent sees the same screen.",
+     "Call after 7 p.m. local time for membership questions; the lunchtime queue is the longest of the day."
+    ]
+   }
   },
   {
    "slug": "amazon-canada-1-877-586-3230",
@@ -1800,7 +1944,15 @@
     "Prime",
     "account"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Amazon does not publish hours for the phone line. Its own route is the Help Center, which offers chat, a callback or the number for a specific order.",
+    "tips": [
+     "Open the order in Your Orders and choose Get help: the callback that follows is tied to the order and usually arrives quickly.",
+     "Choose chat for returns and refunds, which leaves a written record you can refer to later.",
+     "If you do call, have the order number ready; the agent works from the same order page as the Help Center."
+    ]
+   }
   },
   {
    "slug": "apple-support-canada-1-800-263-3394",
@@ -1893,7 +2045,15 @@
     "repair",
     "support"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Apple does not publish hours for this number and prefers support to start on the web, where it offers chat and a callback.",
+    "tips": [
+     "Start at support.apple.com, choose the product and issue, then pick chat or a callback rather than the phone.",
+     "Have the device serial number or Apple ID handy; both shorten the diagnosis.",
+     "Book a Genius Bar appointment for hardware: the phone line cannot run diagnostics on a device that will not start."
+    ]
+   }
   },
   {
    "slug": "irs-1-800-829-1040",
@@ -1985,7 +2145,15 @@
     "scam",
     "installment agreement"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "The IRS publishes average waits by season: roughly eight minutes during filing season and around fifteen from May to December, with Monday, Tuesday and the days around the April deadline the heaviest.",
+    "tips": [
+     "Use the IRS online account for balances, notices and payment history; most calls to this line are for information already there.",
+     "Have your prior-year return, the return you are calling about and any notice number ready, because identity verification is mandatory.",
+     "Call on Wednesday, Thursday or Friday and later in the morning; Monday and Tuesday queues are the longest."
+    ]
+   }
   },
   {
    "slug": "ssa-1-800-772-1213",
@@ -2073,7 +2241,15 @@
     "scam",
     "my Social Security"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "SSA's automated services answer most requests before an agent is offered, and the queue grows sharply around benefit payment dates and at the start of the year.",
+    "tips": [
+     "Create a my Social Security account for benefit letters, payment history and address changes without a call.",
+     "Have your Social Security number and date of birth ready; automated verification comes first in every call.",
+     "Avoid the first week of the month, when benefit payment questions peak."
+    ]
+   }
   },
   {
    "slug": "usps-1-800-275-8777",
@@ -2156,7 +2332,15 @@
     "change of address",
     "ASK-USPS"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "USPS runs 8 a.m. to 8:30 p.m. Eastern on weekdays, and the automated system accepts a tracking number by voice or keypad before offering an agent.",
+    "tips": [
+     "Say or key the tracking number at the first prompt; it resolves most delivery questions without an agent.",
+     "For a missing package, file the help request on usps.com first, because the phone agent uses the same case.",
+     "Your local post office handles redelivery and hold mail faster than the national line."
+    ]
+   }
   },
   {
    "slug": "ups-1-800-742-5877",
@@ -2244,7 +2428,15 @@
     "My Choice",
     "pickup"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "UPS answers 7 a.m. to 11 p.m. Eastern on weekdays, and the menu routes on the tracking number before anything else.",
+    "tips": [
+     "Enter the tracking number first; the system offers changes such as a hold or a new delivery address once the parcel is identified.",
+     "Use UPS My Choice to redirect a delivery without calling at all.",
+     "Say 'representative' after entering the tracking number, not before; asking earlier sends you back through the menu."
+    ]
+   }
   },
   {
    "slug": "fedex-1-800-463-3339",
@@ -2332,7 +2524,15 @@
     "Delivery Manager",
     "exception"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "FedEx does not publish hours for this line and routes calls through a voice assistant that resolves tracking questions before any agent.",
+    "tips": [
+     "Give the tracking number when the assistant asks; that single step answers most status questions.",
+     "Say 'representative' if the assistant loops; the word is understood, but only after the tracking number.",
+     "Use FedEx Delivery Manager to change an address or hold a parcel without a call."
+    ]
+   }
   },
   {
    "slug": "amazon-us-1-888-280-4331",
@@ -2415,7 +2615,15 @@
     "account",
     "scam"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Amazon does not publish hours for this number and steers callers to the Help Center, which can schedule a callback for a specific order.",
+    "tips": [
+     "Pick the order in Your Orders, choose Get help, then request a callback; it is tied to the order and usually faster than the general queue.",
+     "Use chat for refunds and returns, because the transcript becomes the record if the case reopens.",
+     "Have the order number ready if you do call; the agent works from the same order page."
+    ]
+   }
   },
   {
    "slug": "apple-support-us-1-800-275-2273",
@@ -2508,7 +2716,15 @@
     "support",
     "scam"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Apple does not publish hours for this number, and support normally begins online with chat or a callback.",
+    "tips": [
+     "Start at support.apple.com and pick the product; chat and callback are offered before the phone number.",
+     "Have the serial number ready, because it decides which team you need.",
+     "For a repair, book an appointment at a store or authorised provider instead of calling."
+    ]
+   }
   },
   {
    "slug": "microsoft-1-800-642-7676",
@@ -2591,7 +2807,15 @@
     "billing",
     "tech support scam"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "This number reaches Microsoft Store sales and support during Pacific business hours; technical faults are handled through support.microsoft.com rather than this queue.",
+    "tips": [
+     "Use this line for orders, licences and subscriptions; for Windows or Office faults start at support.microsoft.com and use chat or a callback.",
+     "Have the order number and the Microsoft account email ready.",
+     "Call in the morning Pacific time, before the US and Asian business days overlap in the afternoon."
+    ]
+   }
   },
   {
    "slug": "netflix-1-844-505-2993",
@@ -2679,7 +2903,15 @@
     "plan",
     "scam"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "Netflix documents the call flow: sign in, choose Help, tap Call, and enter the code shown on screen. A caller who asks for a code you did not request is not following that procedure.",
+    "tips": [
+     "Generate the code in the app or on the help page first; without it the phone line cannot verify you.",
+     "Most billing and profile problems are faster in the Help Center, which is open outside these hours.",
+     "Never read out a code to someone who called you: Netflix's process runs the other way round."
+    ]
+   }
   },
   {
    "slug": "chase-1-800-935-9935",
@@ -2776,7 +3008,15 @@
     "Zelle",
     "lost card"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Chase publishes this number without call-centre hours, but documents a separate fraud option open 8 a.m. to midnight Eastern, which is the right queue for a card that was used without you.",
+    "tips": [
+     "Use the fraud line for anything suspicious; the general banking queue cannot block a card as quickly.",
+     "Have your card or account number ready; the automated menu asks for it before offering information or a person.",
+     "Lock the card in the Chase app first if it is lost, because the lock is immediate and the call can follow."
+    ]
+   }
   },
   {
    "slug": "bank-of-america-1-800-432-1000",
@@ -2868,7 +3108,15 @@
     "Zelle",
     "fees"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Bank of America keeps this line open late on weekdays, 8 a.m. to 11 p.m. Eastern, so a call after the workday is realistic and usually shorter than lunchtime.",
+    "tips": [
+     "Have your card or account number ready; the menu routes on it before anything else.",
+     "Use the app for card lock, transfers and statement copies, which never need the queue.",
+     "Call after 8 p.m. Eastern if the issue can wait; the early-evening queue is the heaviest."
+    ]
+   }
   },
   {
    "slug": "wells-fargo-1-800-869-3557",
@@ -2955,7 +3203,15 @@
     "checking",
     "fees"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "A 24-hour line where the menu asks for your card or account number first, then offers account information before a person.",
+    "tips": [
+     "Enter the card or account number at the prompt; balance and recent activity are then available without an agent.",
+     "Use the fraud reporting page for unauthorised charges; it opens a case and issues a provisional credit faster than a general call.",
+     "Call between 9 a.m. and 4 p.m. in your time zone for anything that needs an agent's decision."
+    ]
+   }
   },
   {
    "slug": "citibank-1-800-374-9700",
@@ -3042,7 +3298,15 @@
     "online banking",
     "security"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Citi runs this line around the clock and routes on the card or account number entered at the start.",
+    "tips": [
+     "Have the card number ready; the menu asks for it before offering account information or a representative.",
+     "Use the Citi app to lock a card and to start a dispute; the form there is the same one the agent files.",
+     "For a chargeback, gather the receipt and the merchant's reply first, because the call goes faster with both."
+    ]
+   }
   },
   {
    "slug": "american-express-1-800-528-4800",
@@ -3129,7 +3393,15 @@
     "membership rewards",
     "billing"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Amex answers 24 hours, and the menu asks for the card number and the four-digit security code before connecting a representative.",
+    "tips": [
+     "Have the card and its four-digit security code ready; the menu asks for both.",
+     "Use the Amex app to freeze the card and to see pending charges before you call.",
+     "Call the number printed on the card if you are abroad, because Amex routes international calls separately."
+    ]
+   }
   },
   {
    "slug": "capital-one-1-800-227-4825",
@@ -3221,7 +3493,15 @@
     "fraud",
     "Eno"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "Capital One does not publish hours here; the menu asks for the card number and then the last four of your SSN or a security phrase, so have both before dialling.",
+    "tips": [
+     "Try the Eno chat in the app first, which handles card lock, balance and simple disputes.",
+     "Have the card number and the verification detail ready, because the call restarts without them.",
+     "For a fraud alert, use the number in the alert message, which reaches the fraud team directly."
+    ]
+   }
   },
   {
    "slug": "discover-1-800-347-2683",
@@ -3308,7 +3588,15 @@
     "fraud",
     "rewards"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Discover answers around the clock, and the menu asks for the card number before offering account information, rewards or an agent.",
+    "tips": [
+     "Enter the card number at the prompt; balance, rewards and payment dates are then available without a person.",
+     "Freeze the card in the app if it is misplaced, because unfreezing takes seconds once it turns up.",
+     "Call mid-morning in your time zone for a decision that needs an agent; overnight staffing is thin."
+    ]
+   }
   },
   {
    "slug": "paypal-1-888-221-1161",
@@ -3400,7 +3688,15 @@
     "phishing",
     "account"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "PayPal's dispute support runs 5 a.m. to 10 p.m. Pacific, and its assistant normally offers chat before a phone slot.",
+    "tips": [
+     "Open a case in the Resolution Center first; the phone agent works from the same case record.",
+     "Have the transaction ID and the seller's name ready, both of which are needed to describe the dispute.",
+     "Use chat for unauthorised transactions, which opens the limitation review immediately."
+    ]
+   }
   },
   {
    "slug": "att-1-800-331-0500",
@@ -3493,7 +3789,15 @@
     "unpaid bill",
     "scam"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "AT&T answers weekdays 7 a.m. to 9 p.m. Central, and the queue builds in the evening when people finish work.",
+    "tips": [
+     "Dial 611 from an AT&T phone to skip the toll-free menu.",
+     "Have your wireless number and account passcode ready; agents cannot make changes without them.",
+     "Check the myAT&T app for billing detail and plan changes, because the app shows the same bill the agent reads."
+    ]
+   }
   },
   {
    "slug": "verizon-1-800-922-0204",
@@ -3580,7 +3884,15 @@
     "account PIN",
     "internet"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Verizon's consumer line runs 8 a.m. to 7 p.m. Monday to Saturday, while the app and 24/7 chat cover most of what this queue handles.",
+    "tips": [
+     "Use My Verizon chat outside these hours; it is staffed around the clock for account questions.",
+     "Have your Verizon number and account PIN ready before choosing an option.",
+     "Saturday is quieter than a weekday for billing questions, but fewer agents can approve credits."
+    ]
+   }
   },
   {
    "slug": "t-mobile-1-800-937-8997",
@@ -3673,7 +3985,15 @@
     "trade-in",
     "home internet"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "T-Mobile's window opens unusually early, 4 a.m. Pacific, which makes the first hours of the day the least crowded.",
+    "tips": [
+     "Dial 611 from a T-Mobile phone, or call before 7 a.m. Pacific for the shortest wait.",
+     "Have the T-Mobile number and account PIN ready; calling from a phone that is not on the account adds a verification step.",
+     "Use the T-Mobile app for plan changes and payment arrangements before joining the queue."
+    ]
+   }
   },
   {
    "slug": "xfinity-1-800-934-6489",
@@ -3761,7 +4081,15 @@
     "gateway",
     "Xfinity Mobile"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Xfinity does not publish hours for this number, and the menu asks for the account phone number or service address before separating internet, TV, voice and billing.",
+    "tips": [
+     "Use the Xfinity app for outage status, billing and equipment returns; it reflects the same account state.",
+     "Have the account number or service address ready, because the menu routes on it.",
+     "During an outage, check the status page first; the queue only repeats what the map already shows."
+    ]
+   }
   },
   {
    "slug": "delta-1-800-221-1212",
@@ -3852,7 +4180,15 @@
     "baggage",
     "rebooking"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Delta answers 24 hours, but the queue tracks operations: the hours after a hub disruption are the worst time to call.",
+    "tips": [
+     "Use the Fly Delta app to change or cancel a trip; Delta can rebook automatically when a flight is disrupted.",
+     "Have the confirmation number and SkyMiles number ready; agents verify the booking first.",
+     "For a same-day change, the app is faster than the phone line even on an ordinary day."
+    ]
+   }
   },
   {
    "slug": "united-1-800-864-8331",
@@ -3943,7 +4279,15 @@
     "rebooking",
     "cancellation"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "A 24-hour line that separates new bookings from existing trips and MileagePlus, so the first choice at the menu decides your queue.",
+    "tips": [
+     "Choose existing trips first; the new-sales queue is a different, often longer team.",
+     "Have the confirmation number and MileagePlus number ready.",
+     "During weather disruption, check the app for automatic rebooking before calling."
+    ]
+   }
   },
   {
    "slug": "american-airlines-1-800-433-7300",
@@ -4030,7 +4374,15 @@
     "ticket change",
     "refund"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "American answers around the clock and routes on the record locator, so the call starts with the reservation rather than with the problem.",
+    "tips": [
+     "Have the record locator and passenger names ready; the menu asks for them before routing.",
+     "Use the app to change a trip or check a delay, which avoids the queue entirely.",
+     "For a baggage claim, have the baggage tag number ready; the airport office often resolves it faster."
+    ]
+   }
   },
   {
    "slug": "southwest-1-800-435-9792",
@@ -4117,7 +4469,15 @@
     "change fee",
     "refund"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "Southwest does not publish hours for this number; the menu offers trip changes before an agent, which settles most calls.",
+    "tips": [
+     "Have the confirmation number and Rapid Rewards number ready.",
+     "Use the app or southwest.com to change a trip, where the change rules are applied automatically.",
+     "For a cancelled flight, Southwest emails the rebooking options; check that before joining the queue."
+    ]
+   }
   },
   {
    "slug": "state-farm-1-800-782-8332",
@@ -4209,7 +4569,15 @@
     "quote",
     "auto"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "State Farm routes by ZIP code to your local agent during business hours, so the length of the queue is not the whole story: whether your agent's office is open decides the call.",
+    "tips": [
+     "Have the policy number and the ZIP code of the insured address ready, because the routing depends on it.",
+     "Call your agent's office directly for policy questions; claims go through the 24-hour claims line.",
+     "After hours the claims line still opens a claim, and the local agent follows up the next business day."
+    ]
+   }
   },
   {
    "slug": "geico-1-800-841-3000",
@@ -4300,7 +4668,15 @@
     "policy",
     "accident"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "The claims line runs 24 hours, so reporting a collision at night is possible and the queue is shorter than the next morning.",
+    "tips": [
+     "Report the claim in the app first if you can; photos uploaded there speed up the estimate.",
+     "Have the policy number, the other driver's details and the location ready.",
+     "Call the same evening rather than the next morning, which is the busiest window."
+    ]
+   }
   },
   {
    "slug": "progressive-1-800-776-4737",
@@ -4387,7 +4763,15 @@
     "auto",
     "billing"
    ],
-   "popular": false
+   "popular": false,
+   "timing": {
+    "note": "A 24-hour line that separates claims, policy service and new quotes; choosing claims first is what keeps the call short.",
+    "tips": [
+     "Have the policy number ready before choosing claims.",
+     "File the claim in the app, where photos and a description can be added in one pass.",
+     "For a billing question, call during weekday daytime: claims are staffed all night but policy service is not."
+    ]
+   }
   },
   {
    "slug": "walmart-1-800-925-6278",
@@ -4470,7 +4854,15 @@
     "store",
     "help"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Walmart does not publish hours for this number; its help flow asks you to choose an online order, delivery or store experience first, then offers chat or the phone number.",
+    "tips": [
+     "Open the order in your Walmart account and use the help flow; chat is offered before the phone number and keeps the order attached.",
+     "Store questions belong to the store service desk, whose hours are the store's own.",
+     "Have the order number ready if you call, because the agent works from the same order page."
+    ]
+   }
   },
   {
    "slug": "target-1-800-440-0680",
@@ -4552,7 +4944,15 @@
     "guest service",
     "pickup"
    ],
-   "popular": true
+   "popular": true,
+   "timing": {
+    "note": "Target asks guests to choose a topic on its contact page first, and that page shows current wait times before you commit to a call.",
+    "tips": [
+     "Check the wait time shown on the contact page before dialling; it is the company's own estimate.",
+     "Choose chat or a callback on the same page for order and return issues.",
+     "Have the order number and the store location ready if the question is about a store purchase."
+    ]
+   }
   },
   {
    "slug": "desjardins-1-800-224-7737",
@@ -4637,7 +5037,15 @@
     "1-800-CAISSES",
     "Quebec",
     "fraud"
-   ]
+   ],
+   "timing": {
+    "note": "Desjardins runs a long weekday window, 6 a.m. to 9 p.m. Eastern, so an early call is realistic and usually the quietest.",
+    "tips": [
+     "Use AccesD for balances, transfers and bill payments outside these hours.",
+     "Have the member or card number ready; the menu asks for it and offers transactions first.",
+     "Call before 8 a.m. Eastern for anything that needs an advisor."
+    ]
+   }
   },
   {
    "slug": "national-bank-of-canada-1-888-835-6281",
@@ -4716,7 +5124,15 @@
     "fraud alert",
     "online banking",
     "Quebec bank"
-   ]
+   ],
+   "timing": {
+    "note": "The line runs weekdays 7 a.m. to 10 p.m. Eastern, and naming the department you need routes faster than asking for a general advisor.",
+    "tips": [
+     "Name the department at the prompt instead of asking for an advisor.",
+     "Have the client or card number ready for verification.",
+     "Use the complaint process page if a first call did not settle the issue; it sets out the escalation steps."
+    ]
+   }
   },
   {
    "slug": "tangerine-bank-1-888-826-4374",
@@ -4801,7 +5217,15 @@
     "fraud",
     "mortgage",
     "Scotiabank"
-   ]
+   ],
+   "timing": {
+    "note": "Tangerine publishes estimated wait times rather than a menu map, which makes it one of the few lines where the queue is visible before you commit.",
+    "tips": [
+     "Check the waiting-time estimate on the contact page before calling.",
+     "Say 'lost card' first if that is the issue, because the lost-card path is separate from general banking.",
+     "Have the client number or card number ready; the line asks for it before routing."
+    ]
+   }
   },
   {
    "slug": "ally-bank-1-877-247-2559",
@@ -4880,7 +5304,15 @@
     "CD",
     "auto loan",
     "24/7"
-   ]
+   ],
+   "timing": {
+    "note": "Ally answers 24 hours and asks for the last four digits of the account or card before transferring.",
+    "tips": [
+     "Send a secure message in online banking for anything not urgent; the reply is written and stays on file.",
+     "Have the account or card's last four digits ready.",
+     "Call outside weekday business hours for a shorter wait, because the line is staffed all night."
+    ]
+   }
   },
   {
    "slug": "cash-app-1-800-969-1940",
@@ -4979,7 +5411,15 @@
     "scam",
     "support"
    ],
-   "verdict": "Yes, but the app chat is safer"
+   "verdict": "Yes, but the app chat is safer",
+   "timing": {
+    "note": "Cash App says the toll-free number is its only phone line, and it runs 8 a.m. to 9:30 p.m. Eastern, weekends included.",
+    "tips": [
+     "Start in the app: Cash App documents the in-app support path, and the conversation arrives with the payment attached.",
+     "Have the payment amount, the date and the cashtag ready before calling.",
+     "Report a scam payment immediately; the sooner the receiving account is flagged, the better the chance of recovery."
+    ]
+   }
   },
   {
    "slug": "charles-schwab-1-800-435-4000",
@@ -5078,7 +5518,15 @@
     "trading",
     "client service"
    ],
-   "verdict": "Yes, using the number on your statement"
+   "verdict": "Yes, using the number on your statement",
+   "timing": {
+    "note": "Schwab's client service line runs 24 hours, and saying 'representative' during the automated menu routes to a person rather than the automated brokerage.",
+    "tips": [
+     "Use Schwab by Phone or the app for balances and trades; the line is for what those cannot settle.",
+     "Say 'representative' at the menu rather than following the automated trading prompts.",
+     "Have the account number ready, because verification comes before anything is discussed."
+    ]
+   }
   },
   {
    "slug": "navy-federal-1-888-842-6328",
@@ -5170,7 +5618,15 @@
     "mortgage",
     "24 hour",
     "fraud"
-   ]
+   ],
+   "timing": {
+    "note": "One number serves every department and the spoken word decides where you land, so say the department clearly at the prompt.",
+    "tips": [
+     "Say 'fraud' or 'lost card' immediately for a card problem; those teams answer all night.",
+     "Have your member number ready, because the line verifies before transferring.",
+     "Use the app for transfers and card lock, which need no queue at all."
+    ]
+   }
   },
   {
    "slug": "pnc-bank-1-888-762-2265",
@@ -5257,7 +5713,15 @@
     "fraud alert",
     "Voice Banking",
     "online banking"
-   ]
+   ],
+   "timing": {
+    "note": "PNC's voice banking accepts natural speech, so saying what you need (account balance, payment) is faster than waiting for numbered options.",
+    "tips": [
+     "Speak the task rather than pressing digits; PNC documents voice prompts for balance, payments and transfers.",
+     "Have the account or card number ready for the verification step.",
+     "Use the app to dispute a charge; the form there generates the same case number as the call."
+    ]
+   }
   },
   {
    "slug": "us-bank-1-800-872-2657",
@@ -5346,7 +5810,15 @@
     "credit card",
     "online banking",
     "24 hour banking"
-   ]
+   ],
+   "timing": {
+    "note": "U.S. Bank answers 24 hours and asks for the account or card number before offering a representative.",
+    "tips": [
+     "Enter the account or card number at the prompt; balance and recent activity follow without an agent.",
+     "Use the app's help section for card lock and travel notices.",
+     "Call weekdays between mid-morning and mid-afternoon for decisions that need a person."
+    ]
+   }
   },
   {
    "slug": "freedom-mobile-1-877-946-3184",
@@ -5431,7 +5903,15 @@
     "plan change",
     "Canada wireless",
     "611"
-   ]
+   ],
+   "timing": {
+    "note": "Freedom Mobile states plainly that it does not offer callbacks, so the queue is the queue; calling early in its long window is the only lever.",
+    "tips": [
+     "Call in the morning; the line runs until 1 a.m., but staffing thins after the evening.",
+     "Have the Freedom number, account PIN and the charge in question ready before dialling.",
+     "Use the contact page's chat or message form if you want a written record; there is no callback to fall back on."
+    ]
+   }
   },
   {
    "slug": "cricket-wireless-1-800-274-2538",
@@ -5510,7 +5990,15 @@
     "port number",
     "autopay",
     "1-800-CRICKET"
-   ]
+   ],
+   "timing": {
+    "note": "Cricket's weekday line asks for the phone number first and offers payments and plan changes before a representative.",
+    "tips": [
+     "Make a payment or change a plan through the automated options, which are the same actions an agent performs.",
+     "Have the Cricket phone number and account PIN ready.",
+     "For a port-out or unlock request, call in the morning; those need a specialist."
+    ]
+   }
   },
   {
    "slug": "metro-by-t-mobile-1-888-863-8768",
@@ -5604,7 +6092,15 @@
     "SIM swap",
     "payment",
     "*611"
-   ]
+   ],
+   "timing": {
+    "note": "Metro does not publish hours for this number; it documents the *611 and *99 short codes instead, which skip the toll-free menu from a Metro phone.",
+    "tips": [
+     "Dial *611 from the Metro phone, or *99 for account information, to bypass the toll-free queue.",
+     "Have the phone number and account PIN ready.",
+     "Use the app for payments and plan changes, which are the tasks this queue handles most."
+    ]
+   }
   },
   {
    "slug": "mint-mobile-1-800-683-7392",
@@ -5683,7 +6179,15 @@
     "renewal",
     "activation",
     "611"
-   ]
+   ],
+   "timing": {
+    "note": "Mint runs 5 a.m. to 7 p.m. Pacific across all seven days, and its chat is the documented faster route.",
+    "tips": [
+     "Use chat in the app or on the site; Mint positions it as faster than the phone queue.",
+     "Have the Mint phone number and PIN ready if you do call.",
+     "Call in the morning Pacific time, when fewer callers overlap with the US afternoon."
+    ]
+   }
   },
   {
    "slug": "dhl-express-us-1-800-225-5345",
@@ -5785,7 +6289,15 @@
     "duties",
     "tracking",
     "redelivery"
-   ]
+   ],
+   "timing": {
+    "note": "DHL answers weekdays 6 a.m. to 7 p.m. Arizona time and routes on the 10-digit tracking number, without which an agent cannot see the shipment.",
+    "tips": [
+     "Have the 10-digit tracking number ready; the call cannot proceed without it.",
+     "Use the tracking page for status and delivery options before calling.",
+     "Call in the morning; the afternoon queue includes every shipment that has just missed a delivery window."
+    ]
+   }
   },
   {
    "slug": "best-buy-canada-1-866-237-8289",
@@ -5863,7 +6375,15 @@
     "order cancellation",
     "mail return",
     "protection plan"
-   ]
+   ],
+   "timing": {
+    "note": "Best Buy Canada runs a long window, 8 a.m. to midnight Eastern, so an evening call is possible and the queue after 9 p.m. is usually short.",
+    "tips": [
+     "Have the order number and the store location ready, because returns and cancellations route differently.",
+     "Use the help centre for order status and return labels, which need no queue.",
+     "Call after 9 p.m. Eastern for cancellations, when the queue thins out."
+    ]
+   }
   },
   {
    "slug": "canadian-tire-1-800-387-8803",
@@ -5965,7 +6485,15 @@
     "online order",
     "store complaint",
     "Canadian Tire Bank"
-   ]
+   ],
+   "timing": {
+    "note": "Canadian Tire publishes department numbers rather than a single menu, so choosing the right number first saves a transfer.",
+    "tips": [
+     "Pick the department number that matches your issue instead of the general line.",
+     "For a store matter, call the store directly; the corporate line cannot see local stock.",
+     "Have the order number ready if the question is about canadiantire.ca."
+    ]
+   }
   },
   {
    "slug": "walmart-canada-1-800-328-0402",
@@ -6044,7 +6572,15 @@
     "pickup",
     "return",
     "refund"
-   ]
+   ],
+   "timing": {
+    "note": "Walmart Canada answers 7 a.m. to 1 a.m. Eastern, and the recording first asks whether the call is about an online order or a store.",
+    "tips": [
+     "Answer the online-or-store question carefully, because the wrong path resets the queue.",
+     "Use chat on walmart.ca, which Walmart documents as the faster route for online orders.",
+     "Have the order number and the store address ready."
+    ]
+   }
   },
   {
    "slug": "best-buy-us-1-888-237-8289",
@@ -6123,7 +6659,15 @@
     "order status",
     "return",
     "tech support"
-   ]
+   ],
+   "timing": {
+    "note": "Best Buy answers 24 hours and routes by order, membership or tech support, with members sent to a separate queue.",
+    "tips": [
+     "Choose the order path for delivery and return questions; tech support is a different team.",
+     "Have the order number ready; the recording asks for it before routing.",
+     "Call overnight for order changes that cannot wait, when the queue is shortest."
+    ]
+   }
   },
   {
    "slug": "costco-us-1-800-774-2678",
@@ -6202,7 +6746,15 @@
     "Costco Logistics",
     "tire centre",
     "renewal"
-   ]
+   ],
+   "timing": {
+    "note": "Costco's national line runs 6 a.m. to 6 p.m. Pacific on weekdays and asks for the membership number before routing.",
+    "tips": [
+     "Have the membership number ready; nothing proceeds without it.",
+     "For anything about a specific warehouse, call that warehouse, because the national line cannot see local stock.",
+     "Call in the first hour of the day for a shorter wait."
+    ]
+   }
   },
   {
    "slug": "instacart-1-888-246-7822",
@@ -6281,7 +6833,15 @@
     "refund",
     "Instacart+",
     "shopper"
-   ]
+   ],
+   "timing": {
+    "note": "Instacart does not publish hours for this number and recommends opening the order and using Get help, which offers chat and then the phone number.",
+    "tips": [
+     "Open the order and use Get help first; chat keeps the order attached and resolves most issues.",
+     "Have the order number, store and delivery window ready before calling.",
+     "For a missing item, photograph what arrived, because the refund decision is faster with it."
+    ]
+   }
   },
   {
    "slug": "lowes-1-800-445-6937",
@@ -6360,7 +6920,15 @@
     "Pro Xtra",
     "return",
     "protection plan"
-   ]
+   ],
+   "timing": {
+    "note": "Lowe's does not publish hours for this number; the recording asks whether the call is about an order, a store or a pro account.",
+    "tips": [
+     "Choose the order path for online purchases; store questions are faster at the store itself.",
+     "Use the app or site chat for delivery changes and return labels.",
+     "Have the order number and the store number ready."
+    ]
+   }
   },
   {
    "slug": "samsung-us-1-800-726-7864",
@@ -6439,7 +7007,15 @@
     "warranty",
     "repair",
     "appliance"
-   ]
+   ],
+   "timing": {
+    "note": "Samsung answers weekdays 8 a.m. to 9 p.m. Eastern and asks for the model and serial number before routing.",
+    "tips": [
+     "Have the model and serial number ready; the call cannot start without them, and they are on the box or in Settings.",
+     "Use the online service request for repairs, which schedules the pickup in one form.",
+     "For a warranty claim, photograph the proof of purchase before calling."
+    ]
+   }
   },
   {
    "slug": "home-depot-us-1-800-466-3337",
@@ -6533,7 +7109,15 @@
     "online order",
     "return",
     "gift card"
-   ]
+   ],
+   "timing": {
+    "note": "Home Depot documents text and chat rather than a phone menu; the recording asks whether the call is about an order or a store.",
+    "tips": [
+     "Use text or chat where available, because both keep the order attached to the conversation.",
+     "Have the order number and the store number ready for a phone call.",
+     "For an appliance delivery, the scheduling line is separate from the general queue."
+    ]
+   }
   },
   {
    "slug": "ticketmaster-1-800-653-8000",
@@ -6612,7 +7196,15 @@
     "refund",
     "cancelled event",
     "fan support"
-   ]
+   ],
+   "timing": {
+    "note": "Ticketmaster answers weekdays 9 a.m. to 11:30 p.m. Eastern, and the queue is longest on the morning tickets for a major event go on sale.",
+    "tips": [
+     "Have the event name, order number and confirmation email open before calling.",
+     "Use the help centre for transfer, resale and refund rules, which differ per event.",
+     "Call in the morning on a non-sale day; an on-sale morning is the worst possible window."
+    ]
+   }
   },
   {
    "slug": "air-transat-1-877-872-6728",
@@ -6691,7 +7283,15 @@
     "Option Plus",
     "package holiday",
     "Canada airline"
-   ]
+   ],
+   "timing": {
+    "note": "Air Transat answers 24 hours and asks for the booking reference before routing.",
+    "tips": [
+     "Have the booking reference and flight date ready.",
+     "Use the FAQ and manage-booking pages for changes, where the rules are applied automatically.",
+     "During a disruption, check the app for the rebooking notice before calling."
+    ]
+   }
   },
   {
    "slug": "porter-airlines-1-888-619-8622",
@@ -6776,7 +7376,15 @@
     "VIPorter",
     "flight change",
     "Canada airline"
-   ]
+   ],
+   "timing": {
+    "note": "Porter's line runs 5:30 a.m. to 2 a.m. Eastern, nearly around the clock, and asks whether you already have a booking before anything else.",
+    "tips": [
+     "Say you have a booking, then give the confirmation number; the new-sales path is a different queue.",
+     "Check the disruption page during weather delays, where Porter posts rebooking options.",
+     "Call outside the early-morning departure peak for a shorter wait."
+    ]
+   }
   },
   {
    "slug": "alaska-airlines-1-800-252-7522",
@@ -6865,7 +7473,15 @@
     "schedule change",
     "Atmos Rewards",
     "Hawaiian merger"
-   ]
+   ],
+   "timing": {
+    "note": "Alaska's line opens with a virtual assistant that offers a callback instead of holding, which is usually the better option for a schedule change.",
+    "tips": [
+     "Take the callback when offered; it holds your place and calls you back.",
+     "Use the app to change or cancel, where Alaska applies the same rules.",
+     "Have the confirmation number ready in case the callback arrives from a different number."
+    ]
+   }
   },
   {
    "slug": "hawaiian-airlines-1-800-367-5320",
@@ -6954,7 +7570,15 @@
     "Atmos Rewards",
     "Alaska merger",
     "reservations"
-   ]
+   ],
+   "timing": {
+    "note": "A 24-hour line that asks for the confirmation code before routing, and after-hours agents handle fewer refund requests.",
+    "tips": [
+     "Have the confirmation code ready; the menu asks for it first.",
+     "For a completed trip, ask for customer care rather than reservations, because refunds are handled there.",
+     "For inter-island changes, the app or site applies the same change rules without a queue."
+    ]
+   }
   },
   {
    "slug": "jetblue-1-800-538-2583",
@@ -7043,7 +7667,15 @@
     "delayed bag",
     "TrueBlue",
     "reservations"
-   ]
+   ],
+   "timing": {
+    "note": "JetBlue's recording offers a callback instead of holding, which is worth taking during a disruption.",
+    "tips": [
+     "Accept the callback when offered; it keeps your place in the queue.",
+     "Use the app for seat changes and trip credits, which need no call.",
+     "If you are reporting a fake JetBlue call, use the fraud prevention page rather than the reservations line."
+    ]
+   }
   },
   {
    "slug": "allstate-1-800-255-7828",
@@ -7132,7 +7764,15 @@
     "home insurance",
     "billing",
     "1-800-ALLSTATE"
-   ]
+   ],
+   "timing": {
+    "note": "Allstate answers 24 hours, and the recording separates new claims from existing ones before routing to the claims team or your agent.",
+    "tips": [
+     "Say whether the claim is new; the new-claim team answers all night.",
+     "Have the policy number and the incident details ready.",
+     "Report the claim the same day, because the estimate and rental authorisation start from that call."
+    ]
+   }
   },
   {
    "slug": "usaa-1-800-531-8722",
@@ -7217,7 +7857,15 @@
     "claim",
     "banking",
     "member"
-   ]
+   ],
+   "timing": {
+    "note": "USAA runs a long weekday window, 6 a.m. to 10 p.m. Central, and routes by product after asking for the member number or the last four digits of a card.",
+    "tips": [
+     "Have the member number or the last four digits of a card ready.",
+     "Use the app for transfers and card lock; claims can be started there with photos.",
+     "Call early in the morning Central time for a shorter wait."
+    ]
+   }
   },
   {
    "slug": "ircc-1-888-242-2100",
@@ -7305,7 +7953,15 @@
     "application status",
     "study permit",
     "PR card"
-   ]
+   ],
+   "timing": {
+    "note": "IRCC agents answer weekdays 8 a.m. to 4 p.m. local time and the agency itself advises calling early in the morning to avoid long waits; outside those hours the automated service still answers.",
+    "tips": [
+     "Call at 8 a.m. local time; IRCC's own advice is that early calls wait less.",
+     "Check the application status online first, because the automated line reads the same status.",
+     "Have the application number, UCI and date of birth ready; the agent cannot look up the file without them."
+    ]
+   }
   },
   {
    "slug": "medicare-1-800-633-4227",
@@ -7399,7 +8055,15 @@
     "Medicare Advantage",
     "claim",
     "enrolment"
-   ]
+   ],
+   "timing": {
+    "note": "Medicare answers 24 hours, and the recording asks for the Medicare number only after you choose a topic, so the topic choice comes first.",
+    "tips": [
+     "Have the Medicare card ready; the number is asked for after the topic is chosen.",
+     "Use the live chat on medicare.gov for plan and coverage questions if you prefer writing.",
+     "For language help, ask for an agent and state the language, which the line documents as a supported request."
+    ]
+   }
   },
   {
    "slug": "uscis-1-800-375-5283",
@@ -7497,7 +8161,15 @@
     "receipt number",
     "biometrics",
     "green card"
-   ]
+   ],
+   "timing": {
+    "note": "USCIS live agents answer weekdays 8 a.m. to 8 p.m. Eastern, while the automated system answers outside those hours and can send links by email or text.",
+    "tips": [
+     "Check the case status online first; USCIS routes callers back to the online tool when it can answer.",
+     "Have the receipt number and A-number ready, because both identify the case.",
+     "If the online tool can handle the request, USCIS will not transfer you, so use it and keep the confirmation."
+    ]
+   }
   }
  ]
 }
