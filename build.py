@@ -110,6 +110,224 @@ def hours_short(n: dict) -> str:
     return wd
 
 
+# ---------------------------------------------------------------- common inquiry chips
+
+# Values that describe when a line is open rather than what people call about.
+CHIP_NOT_TOPIC = {"24/7", "24 hours", "day or night", "a day", "hours", "always",
+                  "around the clock"}
+# Words that only make sense as part of a longer phrase ("new and existing reservations").
+CHIP_GENERIC = {"new", "existing", "general", "other", "more", "questions", "help",
+                "support", "info", "information"}
+CHIP_TAIL_PHRASES = (" in one call", " by phone", " over the phone")
+
+
+def chip_part(text: str) -> str:
+    text = text.strip().strip(".").strip()
+    text = re.sub(r"^(and|or)\s+", "", text, flags=re.I).strip()
+    for tail in CHIP_TAIL_PHRASES:
+        if text.lower().endswith(tail):
+            text = text[: -len(tail)].strip()
+    return text
+
+
+def tagline_chips(tagline: str) -> list[str]:
+    """Cut the tagline's own topic list into chip-sized pieces.
+
+    The tagline is already a list of the subjects a line answers ("Accounts, cards,
+    transfers and EasyWeb access"), so its own words become the chips. Nothing is
+    reworded: pieces are only split, and trailing filler ("by phone", "in one call")
+    is dropped.
+    """
+    parts: list[str] = []
+    for segment in re.split(r",\s*", tagline):
+        segment = segment.strip()
+        if not segment:
+            continue
+        pieces = [chip_part(p) for p in re.split(r"\s+and\s+|\s*&\s*", segment)]
+        pieces = [p for p in pieces if p]
+        if any(p.lower() in CHIP_GENERIC for p in pieces):
+            # "New and existing reservations" must not become the chip "New".
+            parts.append(chip_part(segment))
+        else:
+            parts.extend(pieces)
+    out: list[str] = []
+    for part in parts:
+        if len(part) > 30 and " or " in part:
+            out.extend(chip_part(x) for x in part.split(" or "))
+        else:
+            out.append(part)
+    return [p for p in out if p]
+
+
+def inquiry_chips(n: dict) -> list[str]:
+    """Three to five chips for 'Common reasons people call'.
+
+    All of them are words this entry already carries: first the tagline's topics,
+    then, only if that yields fewer than three, keywords that the entry's own text
+    uses. Time-of-day phrases and the brand name itself are not inquiry types.
+    """
+    name_l = n["name"].lower()
+    chips: list[str] = []
+
+    def acceptable(chip: str, others: list[str]) -> bool:
+        low = chip.lower()
+        if len(chip) < 2 or low in CHIP_NOT_TOPIC:
+            return False
+        if re.search(r"\d", chip) or low == name_l:
+            return False
+        return not any(low in o.lower() or o.lower() in low for o in others)
+
+    for chip in tagline_chips(n["tagline"]):
+        if len(chip) > 28 and " for " in chip:
+            # "service questions for Ontario customers" -> "service questions"
+            chip = chip.split(" for ")[0].strip()
+        chip = re.sub(r" in (Canada|Ontario|the U\.S\.)$", "", chip, flags=re.I).strip()
+        if acceptable(chip, chips):
+            chips.append(chip)
+
+    if len(chips) < 3:
+        own_text = (n["tagline"] + " " + n["summary"]).lower()
+        for keyword in n.get("keywords", []):
+            if len(chips) >= 3:
+                break
+            low = keyword.lower()
+            if not (3 <= len(keyword) <= 26) or low not in own_text:
+                continue
+            if low in name_l or name_l in low:
+                continue
+            chip = keyword
+            if acceptable(chip, chips):
+                chips.append(chip)
+    # Data keeps its own casing; only fully lower-case chips are sentence-cased so a
+    # row does not mix "Mobility billing" with "plan changes".
+    return [c[0].upper() + c[1:] if c == c.lower() else c for c in chips[:5]]
+
+
+# ---------------------------------------------------------------- weekend & holiday FAQ
+
+UNCHECKED = "Check official site"
+NO_WEEKEND = ("Weekend hours are not listed on the official page checked; confirm on the "
+              "organisation's website before calling.")
+NO_HOLIDAY = ("Public-holiday hours are not listed on the official page checked; confirm on the "
+              "organisation's website before calling.")
+HOLIDAY_ALL_DAY = ("The line is published as 24 hours every day; public holidays are not listed "
+                   "separately, so confirm before relying on it.")
+NO_WEEKEND_OR_HOLIDAY = ("Weekend and public-holiday hours are not listed on the official page "
+                         "checked; confirm on the organisation's website before calling.")
+HOLIDAY_QUOTE_LEAD = "The official hours page adds"
+
+
+def hours_published(value: str) -> bool:
+    return not value.startswith(UNCHECKED)
+
+
+def day_fragment(value: str) -> str:
+    """Turn one published weekend value into the tail of a sentence.
+
+    A plain time range is written as it is published; anything with a caveat
+    ("Closed (sales support); web support available") keeps its own wording.
+    """
+    value = value.rstrip(".").rstrip()
+    if not hours_published(value):
+        return "not listed on the official page checked"
+    if value.startswith("Closed"):
+        return "closed" + value[len("Closed"):]
+    if value.startswith("24 hours"):
+        return "open " + value
+    if re.match(r"^\d{1,2}:\d{2}\s*[ap]\.m\.", value):
+        return "open " + value
+    m = re.match(r"^(?:Sat[–-]Sun|Mon[–-]Sun|Sat|Sun),\s*(\d{1,2}:\d{2}\s*[ap]\.m\..*)$", value)
+    if m:
+        return "open " + m.group(1)
+    return f"listed as “{value}”"
+
+
+def holiday_sentence(n: dict) -> str | None:
+    """Quote the official holiday note word for word, or return nothing.
+
+    Only a sentence that mentions holidays is quoted, so the answer never gains a
+    holiday schedule the data does not contain. A sentence that belongs to a
+    different line (it prints another phone number) is skipped rather than
+    applied to this number.
+    """
+    h = n["hours"]
+    if not re.search(r"holiday", " ".join([h["weekday"], h["saturday"], h["sunday"], h["note"]]), re.I):
+        return None
+    vague = ("not confirmed", "could not", "not published", "unclear", "not stated")
+    own = national_digits(n["number"])
+    for sent in re.split(r"(?<![ap]\.m\.)(?<=[.!?])\s+(?=[A-Z“\"])", h["note"]):
+        sent = sent.strip()
+        if not re.search(r"holiday", sent, re.I) or any(v in sent.lower() for v in vague):
+            continue
+        if any(national_digits(x) != own for x in re.findall(r"\d{3}-\d{3}-\d{4}", sent)):
+            continue  # describes another line's holiday hours
+        if not sent.endswith((".", "!", "?")):
+            sent += "."
+        return f"{HOLIDAY_QUOTE_LEAD}: “{sent}”"
+    return None
+
+
+def holiday_fallback(n: dict) -> str:
+    """What to say when the entry carries no holiday sentence of its own."""
+    days = [n["hours"][k] for k in ("weekday", "saturday", "sunday")]
+    if all(d.startswith("24 hours") for d in days):
+        return HOLIDAY_ALL_DAY
+    return NO_HOLIDAY
+
+
+def weekend_answer(n: dict) -> str:
+    """'Is support available on weekends and public holidays?' from published hours only."""
+    h = n["hours"]
+    wd, sat, sun = h["weekday"], h["saturday"], h["sunday"]
+    parts: list[str] = []
+    if hours_published(wd):
+        wd_clean = wd.strip()
+        if re.match(r"^[A-Za-z][A-Za-z ]+:", wd_clean):
+            # "Agents: Mon–Fri…" or "Business hours: …" keeps its own label.
+            quoted = wd_clean if wd_clean.endswith((".", "!", "?")) else wd_clean + "."
+            parts.append(f"The official page lists weekday hours as “{quoted}”")
+        else:
+            parts.append(f"Weekdays: {wd_clean.rstrip('.').rstrip()}.")
+
+    sat_ok, sun_ok = hours_published(sat), hours_published(sun)
+    if not sat_ok and not sun_ok:
+        quoted = holiday_sentence(n)
+        if quoted:
+            parts.append(NO_WEEKEND)
+            parts.append(quoted)
+        else:
+            parts.append(NO_WEEKEND_OR_HOLIDAY)
+        return " ".join(parts)
+
+    if sat_ok and sun_ok and sat == sun:
+        parts.append(f"Saturday and Sunday: {day_fragment(sat)}.")
+    else:
+        parts.append(f"Saturday: {day_fragment(sat)}.")
+        parts.append(f"Sunday: {day_fragment(sun)}.")
+
+    parts.append(holiday_sentence(n) or holiday_fallback(n))
+
+    closed_both = (sat.startswith("Closed") and sun.startswith("Closed"))
+    if closed_both:
+        parts.append("For anything urgent at the weekend, the app or web channel listed on this "
+                     "page is usually faster than the phone line.")
+    return " ".join(parts)
+
+
+def faq_with_weekend(n: dict) -> list[dict]:
+    """Add the weekend question without duplicating a weekend question already there."""
+    faq = [dict(f) for f in n["faq"]]
+    idx = next((i for i, f in enumerate(faq)
+                if re.search(r"saturday|sunday|weekend|holiday", f["q"], re.I)), None)
+    if idx is None:
+        faq.append({"q": "Is support available on weekends and public holidays?",
+                    "a": weekend_answer(n)})
+    elif not re.search(r"holiday", faq[idx]["a"], re.I):
+        extra = holiday_sentence(n) or holiday_fallback(n)
+        faq[idx]["a"] = f"{faq[idx]['a'].rstrip()} {extra}"
+    return faq
+
+
 def phone_html(number: str) -> str:
     """Draw hyphens in the body face so the tabular figures stay tight."""
     parts = number.split("-")
@@ -229,6 +447,7 @@ def header(root: str) -> str:
     {LOGO.format(root=root)}
     <nav class="site-nav" aria-label="Main menu">
       <a href="{root}/index.html#numbers">Find a number</a>
+      <a href="{root}/directory.html">All numbers</a>
       <a href="{root}/guide/index.html">Guides</a>
       <a href="{root}/index.html#check">Check any call</a>
       <a href="{root}/about.html">About</a>
@@ -258,6 +477,7 @@ def footer(data: dict, root: str) -> str:
       <div>
         <p class="footer-title">More</p>
         <a href="{root}/about.html">About CallCheck</a>
+        <a href="{root}/directory.html">All support numbers</a>
         <a href="{root}/guide/index.html">Call and phone guides</a>
         <a href="{root}/contact.html">Contact and corrections</a>
         <a href="{root}/terms.html">Terms and disclaimer</a>
@@ -545,6 +765,16 @@ def build_index(data: dict) -> str:
   </div>
 </section>
 
+<section class="section section-alt">
+  <div class="wrap note-box">
+    <div>
+      <h2>All {len(data['numbers'])} numbers on one screen</h2>
+      <p>The <a href="{root}/directory.html">full support-number directory</a> lists every line we check with its number and hours, grouped by category. Find the name you were looking for and open it for the call reasons and the way to reach a person.</p>
+    </div>
+    <a class="btn btn-ghost" href="{root}/directory.html">Open the directory</a>
+  </div>
+</section>
+
 <section class="section section-note">
   <div class="wrap note-box">
     <div>
@@ -676,6 +906,8 @@ def build_number(data: dict, n: dict) -> str:
     related = ([x for x in same_cat if x["country"] == n["country"]][:4]
                + [x for x in same_cat if x["country"] != n["country"]])
     related = related[:4]
+    faq = faq_with_weekend(n)
+    inquiries = "".join(f'<li class="tag-chip">{esc(c)}</li>' for c in inquiry_chips(n))
 
     hero_reasons = "".join(
         f'<li><span class="reason-no">{i}</span><div><strong>{esc(r["title"])}</strong><p>{esc(r["detail"])}</p></div></li>'
@@ -718,7 +950,7 @@ def build_number(data: dict, n: dict) -> str:
     )
     faq_html = "".join(
         f'<details class="faq"><summary>{esc(f["q"])}</summary><div class="faq-a">{esc(f["a"])}</div></details>'
-        for f in n["faq"]
+        for f in faq
     )
 
     keywords_meta = ", ".join([n["name"], n["number"], n["digits"], "who called me", "customer service", "phone number", "hours"] + n.get("keywords", [])[:6])
@@ -729,7 +961,7 @@ def build_number(data: dict, n: dict) -> str:
         "mainEntity": [
             {"@type": "Question", "name": f["q"],
              "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
-            for f in n["faq"]
+            for f in faq
         ],
     }
     crumb_ld = {
@@ -813,6 +1045,12 @@ def build_number(data: dict, n: dict) -> str:
         </div>
       </section>
 
+      <section class="content-block" id="inquiry">
+        <h2>Common reasons people call</h2>
+        <p class="muted">What this line is usually asked about. Read them together with the steps and the scam warnings below.</p>
+        <ul class="tag-chips">{inquiries}</ul>
+      </section>
+
       <section class="content-block" id="hours">
         <h2>Official hours</h2>
         {hours_table(n)}
@@ -880,11 +1118,118 @@ def build_number(data: dict, n: dict) -> str:
 </section>
 </main>"""
 
-    title = f"Who Called Me From {n['number']}? | {n['name']} Official Support — CallCheck"
+    title = (f"{n['name']} Customer Service Number {n['number']} · "
+             "Who Called Me, Hours & Callback Tips | CallCheck EN")
     desc = (f"Who called from {n['number']} ({n['digits']})? {n['name']} official support: opening hours, "
             "the top reasons that line calls, how to reach a human and the scam patterns to ignore. "
             f"Verified {fmt_date(VERIFIED_ON)}.")
     return page(title, desc, root, body, data, url_for(base, n["slug"]), extra, "page-number")
+
+
+def build_directory(data: dict) -> str:
+    """Every support line on one page, grouped by category.
+
+    Its job is twofold: a reader can skim all numbers without opening 84 pages, and
+    every detail page is reachable from one internal link hub for crawlers.
+    """
+    base = data["site"]["base_url"]
+    root = "."
+    total = len(data["numbers"])
+    countries = len({n["country"] for n in data["numbers"]})
+
+    jump = "".join(
+        f'<a class="dir-jump-link" href="#dir-{c["slug"]}">{icon(c["icon"], "ico ico-sm")}'
+        f'<span class="dir-jump-name">{esc(c["name"])}</span>'
+        f'<b>{len([n for n in data["numbers"] if n["category"] == c["slug"]])}</b></a>'
+        for c in data["categories"]
+    )
+
+    blocks = ""
+    for c in data["categories"]:
+        items = [n for n in data["numbers"] if n["category"] == c["slug"]]
+        rows = "".join(dir_row(n, root) for n in items)
+        blocks += f"""<section class="dir-block" id="dir-{c['slug']}">
+  <div class="dir-block-head">
+    <h2>{icon(c['icon'], 'ico')}{esc(c['name'])}</h2>
+    <p>{esc(c['description'])}</p>
+    <a class="text-link" href="{root}/category/{c['slug']}/index.html">Category page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
+  </div>
+  <p class="dir-row dir-row-head" aria-hidden="true"><span>Company or agency</span><span>Number</span><span>Hours</span></p>
+  <ul class="dir-list">{rows}</ul>
+</section>"""
+
+    body = f"""<main>
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="{root}/index.html">CallCheck</a><span>/</span><span>All numbers</span></nav>
+    <p class="kicker">Directory</p>
+    <h1>Every support number in one place — {total} official lines</h1>
+    <p class="page-sub">The published support numbers we check across {len(data['categories'])} categories in the United States and Canada, with the hours each one is answered. Open a name for the reasons that line calls, the way to reach a person and the scam warnings.</p>
+    <ul class="dir-facts">
+      <li><strong>{total}</strong><span>official numbers</span></li>
+      <li><strong>{len(data['categories'])}</strong><span>categories</span></li>
+      <li><strong>{countries}</strong><span>countries</span></li>
+      <li><strong>{short_date(VERIFIED_ON)}</strong><span>last verified</span></li>
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <form class="search-mid" role="search" action="{root}/index.html" method="get">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input type="search" name="q" placeholder="Search a number or a brand" aria-label="Search a number or brand">
+      <button type="submit">Search</button>
+    </form>
+    <div class="dir-jump" role="group" aria-label="Jump to a category">{jump}</div>
+    {blocks}
+  </div>
+</section>
+<section class="section section-note">
+  <div class="wrap note-box">
+    <div>
+      <h2>Numbers and hours change</h2>
+      <p>Each number was copied from the company's or agency's own contact page, and the check date is {fmt_date(VERIFIED_ON)}. If a line is missing here or an hour has moved, tell us on the <a href="{root}/contact.html">contact page</a> and we will re-check it against the official page.</p>
+    </div>
+    <a class="btn btn-ghost" href="{root}/guide/missed-call-steps/index.html">The five-step check</a>
+  </div>
+</section>
+</main>"""
+
+    list_ld = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": f"Official support numbers in the US and Canada ({total})",
+        "numberOfItems": total,
+        "itemListElement": [
+            {"@type": "ListItem", "position": i,
+             "name": f"{n['name']} {n['number']}",
+             "url": url_for(base, n["slug"])}
+            for i, n in enumerate(data["numbers"], 1)
+        ],
+    }
+    crumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "CallCheck", "item": base + "/"},
+            {"@type": "ListItem", "position": 2, "name": "All numbers", "item": f"{base}/directory.html"},
+        ],
+    }
+    extra = (f'<script type="application/ld+json">{json.dumps(list_ld, ensure_ascii=False)}</script>\n'
+             f'<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>')
+
+    title = f"All {total} official support numbers · Hours at a glance | CallCheck EN"
+    desc = (f"Every support number CallCheck checks in the US and Canada — {total} lines across "
+            f"{len(data['categories'])} categories, with the published number and the hours each is answered.")
+    return page(title, desc, root, body, data, f"{base}/directory.html", extra, "page-doc page-directory")
+
+
+def dir_row(n: dict, root: str) -> str:
+    return (f'<li class="dir-row">'
+            f'<a class="dir-name" href="{root}/{path_for(n["slug"])}index.html">{esc(n["name"])}</a>'
+            f'<a class="dir-phone" href="tel:{esc(n["tel"])}">{esc(n["number"])}</a>'
+            f'<span class="dir-hours">{esc(hours_short(n))}</span>'
+            f'</li>')
 
 
 def build_about(data: dict) -> str:
@@ -1154,7 +1499,7 @@ def build_404(data: dict) -> str:
 
 def build_sitemap(data: dict) -> str:
     base = data["site"]["base_url"]
-    urls = [("/", "1.0"), ("/about.html", "0.4"), ("/contact.html", "0.4"),
+    urls = [("/", "1.0"), ("/directory.html", "0.8"), ("/about.html", "0.4"), ("/contact.html", "0.4"),
             ("/terms.html", "0.2"), ("/privacy.html", "0.2"), ("/guide/", "0.7")]
     for g in GUIDES:
         urls.append((f"/guide/{g['slug']}/", "0.6"))
@@ -1192,6 +1537,7 @@ def main() -> None:
     data = load()
 
     write(ROOT / "index.html", build_index(data))
+    write(ROOT / "directory.html", build_directory(data))
     for c in data["categories"]:
         write(ROOT / "category" / c["slug"] / "index.html", build_category(data, c))
     for n in data["numbers"]:
