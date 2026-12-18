@@ -12893,8 +12893,8 @@
     "Sends a link to confirm a booking that asks for your bank login"
    ],
    "legit": [
-    "Calls about a booking, flight, rental or claim you have open.",
-    "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
+    "Calls about a reservation, a stay or a loyalty account you already have.",
+    "Never asks for a card number or gift card to hold a refund or release points.",
     "Publishes the number on its own site, so you can hang up and dial it yourself."
    ],
    "scam_hint": "Marriott never asks for gift cards or a password to fix a booking.",
@@ -12940,9 +12940,9 @@
    "timing": {
     "note": "Marriott lists Customer Care as available 24 hours a day for the U.S. and Canada.",
     "tips": [
-     "Have the booking reference, confirmation number or VIN ready.",
-     "Use the app or website for changes; phone queues spike on the day of travel.",
-     "Call while the flight, rental or vehicle is still in front of you, so the agent can act on live details."
+     "Have the confirmation number and the hotel's name ready.",
+     "Check the reservation in the Marriott app first; changes are faster there.",
+     "For a problem during a stay, ask for the front desk or general manager before calling Customer Care."
     ]
    },
    "alt_numbers": [
@@ -13003,8 +13003,8 @@
     "Sends a link to confirm a booking that asks for your bank login"
    ],
    "legit": [
-    "Calls about a booking, flight, rental or claim you have open.",
-    "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
+    "Calls about a reservation, a stay or a loyalty account you already have.",
+    "Never asks for a card number or gift card to hold a refund or release points.",
     "Publishes the number on its own site, so you can hang up and dial it yourself."
    ],
    "scam_hint": "Hilton never asks for gift cards or your Honors password by phone.",
@@ -13050,9 +13050,9 @@
    "timing": {
     "note": "Hilton does not publish phone hours for 1-800-446-6677; the Help Center offers chat and callback requests.",
     "tips": [
-     "Have the booking reference, confirmation number or VIN ready.",
-     "Use the app or website for changes; phone queues spike on the day of travel.",
-     "Call while the flight, rental or vehicle is still in front of you, so the agent can act on live details."
+     "Have the confirmation number and the hotel's name ready.",
+     "Use the Hilton app or the Help Center chat for changes and points questions.",
+     "Call on a weekday daytime for the shortest queue."
     ]
    },
    "alt_numbers": [
@@ -13108,8 +13108,8 @@
     "Asks for your loyalty password or one-time code"
    ],
    "legit": [
-    "Calls about a booking, flight, rental or claim you have open.",
-    "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
+    "Calls about a rental or reservation you have open.",
+    "Never asks you to pay a fee by gift card or payment app to hold or release a vehicle.",
     "Publishes the number on its own site, so you can hang up and dial it yourself."
    ],
    "scam_hint": "Hertz never asks for gift cards to cover a rental charge.",
@@ -13155,9 +13155,9 @@
    "timing": {
     "note": "Hertz does not publish phone hours; roadside assistance during a rental is on a separate number, 800-654-5060.",
     "tips": [
-     "Have the booking reference, confirmation number or VIN ready.",
-     "Use the app or website for changes; phone queues spike on the day of travel.",
-     "Call while the flight, rental or vehicle is still in front of you, so the agent can act on live details."
+     "Have the rental agreement or confirmation number ready.",
+     "The rental branch's number on your agreement is often faster than the central line for an active rental.",
+     "Book and change reservations on hertz.com or the app to avoid the queue."
     ]
    },
    "alt_numbers": [
@@ -13217,8 +13217,8 @@
     "Asks for your Plus password or one-time code"
    ],
    "legit": [
-    "Calls about a booking, flight, rental or claim you have open.",
-    "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
+    "Calls about a rental or reservation you have open.",
+    "Never asks you to pay a fee by gift card or payment app to hold or release a vehicle.",
     "Publishes the number on its own site, so you can hang up and dial it yourself."
    ],
    "scam_hint": "Enterprise never asks for gift cards to cover a rental charge.",
@@ -13264,9 +13264,9 @@
    "timing": {
     "note": "Enterprise does not print phone hours; chat runs weekdays 8 a.m. to 5 p.m. Central and roadside answers on a separate number.",
     "tips": [
-     "Have the booking reference, confirmation number or VIN ready.",
-     "Use the app or website for changes; phone queues spike on the day of travel.",
-     "Call while the flight, rental or vehicle is still in front of you, so the agent can act on live details."
+     "Have the rental agreement or confirmation number ready.",
+     "The branch's number on your agreement is often faster than the central line for an active rental.",
+     "Book and change reservations on enterprise.com or the app to avoid the queue."
     ]
    },
    "alt_numbers": [
@@ -13335,8 +13335,8 @@
     "Asks for your Avis password or one-time code"
    ],
    "legit": [
-    "Calls about a booking, flight, rental or claim you have open.",
-    "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
+    "Calls about a rental or reservation you have open.",
+    "Never asks you to pay a fee by gift card or payment app to hold or release a vehicle.",
     "Publishes the number on its own site, so you can hang up and dial it yourself."
    ],
    "scam_hint": "Avis never asks for gift cards to cover a rental charge.",
@@ -13382,9 +13382,9 @@
    "timing": {
     "note": "Avis lists reservations and avis.com assistance as 24 hours a day, seven days a week.",
     "tips": [
-     "Have the booking reference, confirmation number or VIN ready.",
-     "Use the app or website for changes; phone queues spike on the day of travel.",
-     "Call while the flight, rental or vehicle is still in front of you, so the agent can act on live details."
+     "Have the rental agreement or confirmation number ready.",
+     "For an active rental, the branch's number on your agreement is often faster.",
+     "Reservations and avis.com assistance are listed as 24/7, so call overnight for a shorter queue."
     ]
    },
    "alt_numbers": [
@@ -13448,8 +13448,8 @@
     "Says your vehicle is part of a recall and asks for a card number to book"
    ],
    "legit": [
-    "Calls about a booking, flight, rental or claim you have open.",
-    "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
+    "Calls about a recall, warranty repair or case you opened.",
+    "Never asks for a card number or gift card to book a recall repair, which is free at a dealer.",
     "Publishes the number on its own site, so you can hang up and dial it yourself."
    ],
    "scam_hint": "Toyota never asks for gift cards or a card number to process a recall.",
@@ -13495,9 +13495,9 @@
    "timing": {
     "note": "Toyota's Brand Engagement Center answers weekdays 8 a.m. to 8 p.m. and Saturday 9 a.m. to 7 p.m. Eastern.",
     "tips": [
-     "Have the booking reference, confirmation number or VIN ready.",
-     "Use the app or website for changes; phone queues spike on the day of travel.",
-     "Call while the flight, rental or vehicle is still in front of you, so the agent can act on live details."
+     "Have your VIN and the dealer's name ready.",
+     "Check recalls by VIN on toyota.com before calling.",
+     "Ask for a case number so the next call does not start over."
     ]
    }
   },
@@ -13547,8 +13547,8 @@
     "Says your vehicle is part of a recall and asks for a card number to book"
    ],
    "legit": [
-    "Calls about a booking, flight, rental or claim you have open.",
-    "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
+    "Calls about a recall, warranty repair or case you opened.",
+    "Never asks for a card number or gift card to book a recall repair, which is free at a dealer.",
     "Publishes the number on its own site, so you can hang up and dial it yourself."
    ],
    "scam_hint": "Ford never asks for gift cards or a card number to process a recall.",
@@ -13594,9 +13594,9 @@
    "timing": {
     "note": "Ford does not print hours for 1-800-392-3673 on its contact page; confirm before calling.",
     "tips": [
-     "Have the booking reference, confirmation number or VIN ready.",
-     "Use the app or website for changes; phone queues spike on the day of travel.",
-     "Call while the flight, rental or vehicle is still in front of you, so the agent can act on live details."
+     "Have your VIN and the dealer's name ready.",
+     "Check recalls by VIN on ford.com or in the FordPass app before calling.",
+     "Ask for a case number so the next call does not start over."
     ]
    },
    "alt_numbers": [
@@ -13656,9 +13656,9 @@
     "Tells you to buy gift cards to pay for a software upgrade"
    ],
    "legit": [
-    "Calls about a booking, flight, rental or claim you have open.",
-    "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
-    "Publishes the number on its own site, so you can hang up and dial it yourself."
+    "Calls about a service appointment, delivery or roadside event you opened.",
+    "Never asks for gift cards or a code to unlock your car by phone.",
+    "Publishes the roadside number in its policy and routes requests through the Tesla app."
    ],
    "scam_hint": "Tesla never asks for gift cards or a code to unlock your car by phone.",
    "steps": [
@@ -13703,9 +13703,9 @@
    "timing": {
     "note": "Tesla does not publish phone hours in its roadside policy; the app is the primary route for service and roadside requests.",
     "tips": [
-     "Have the booking reference, confirmation number or VIN ready.",
-     "Use the app or website for changes; phone queues spike on the day of travel.",
-     "Call while the flight, rental or vehicle is still in front of you, so the agent can act on live details."
+     "Use the Tesla app to request Roadside Assistance when possible; it sends your location automatically.",
+     "Have your VIN and a description of the problem ready.",
+     "If you are in a traffic lane or there is a fire, call 911 first."
     ]
    }
   },
