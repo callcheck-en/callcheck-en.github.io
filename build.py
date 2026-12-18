@@ -13,8 +13,11 @@ import json
 import re
 from pathlib import Path
 
-from guides_en import GUIDES
+from guides_en import GUIDES as BASE_GUIDES
+from guides_en_hub import HUBS as HUB_GUIDES
 
+# Complete-guide hubs first, then the existing practical guides.
+GUIDES = HUB_GUIDES + BASE_GUIDES
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "numbers.json"
 SITE_NAME = "CallCheck"
@@ -60,6 +63,9 @@ def rich(text: str, root: str) -> str:
         target = m.group(2).strip()
         if target.startswith("http"):
             out.append(f'<a href="{esc(target)}" target="_blank" rel="noopener noreferrer">{label}</a>')
+        elif target.endswith(".html"):
+            href = f"{root}/{target.lstrip('/')}"
+            out.append(f'<a href="{esc(href)}">{label}</a>')
         else:
             href = f"{root}/{target.lstrip('/')}"
             if not href.endswith("index.html"):
@@ -357,13 +363,13 @@ BUSY_BY_CATEGORY = {
 }
 
 GUIDES_FOR_CATEGORY = {
-    "banks-cards": ["best-times-to-call", "billing-dispute-prep"],
-    "telecom": ["block-robocalls", "best-times-to-call"],
-    "shipping": ["delivery-bank-smishing", "best-times-to-call"],
-    "tech-shopping": ["delivery-bank-smishing", "billing-dispute-prep"],
-    "airlines-auto": ["best-times-to-call", "skip-hold-times"],
-    "insurance": ["best-times-to-call", "scam-vs-legit"],
-    "government-tax": ["best-times-to-call", "report-scam-calls"],
+    "banks-cards": ["us-bank-fraud-department-numbers", "canada-bank-official-customer-service", "best-times-to-call"],
+    "telecom": ["toll-free-800-888-scam-check-guide", "block-robocalls", "best-times-to-call"],
+    "shipping": ["us-delivery-scam-vs-official-numbers", "delivery-bank-smishing", "best-times-to-call"],
+    "tech-shopping": ["us-delivery-scam-vs-official-numbers", "toll-free-800-888-scam-check-guide", "billing-dispute-prep"],
+    "airlines-auto": ["toll-free-800-888-scam-check-guide", "best-times-to-call", "skip-hold-times"],
+    "insurance": ["toll-free-800-888-scam-check-guide", "best-times-to-call", "scam-vs-legit"],
+    "government-tax": ["canada-bank-official-customer-service", "toll-free-800-888-scam-check-guide", "report-scam-calls"],
 }
 
 VERDICT = {
@@ -747,7 +753,7 @@ def build_index(data: dict) -> str:
         <p class="kicker">Guides</p>
         <h2>How these calls actually work</h2>
       </div>
-      <p class="section-desc">{len(GUIDES)} plain-English guides: prefixes, scams, tax calls, phone menus, call-backs, reporting, blocking, smishing, timing and billing.</p>
+      <p class="section-desc">{len(GUIDES)} plain-English guides: complete guides to bank fraud, Canadian numbers, delivery scams and toll-free spoofing, plus prefixes, tax calls, phone menus, reporting, blocking, timing and billing.</p>
     </div>
     <div class="guide-grid">{''.join(guide_card(g, root) for g in GUIDES)}</div>
   </div>
@@ -1118,10 +1124,10 @@ def build_number(data: dict, n: dict) -> str:
 </section>
 </main>"""
 
-    title = (f"{n['name']} Customer Service Number {n['number']} · "
-             "Who Called Me, Hours & Callback Tips | CallCheck EN")
-    desc = (f"Who called from {n['number']} ({n['digits']})? {n['name']} official support: opening hours, "
-            "the top reasons that line calls, how to reach a human and the scam patterns to ignore. "
+    title = (f"{n['number']} {n['name']} Official Customer Service — "
+             "Missed Call & Scam Check | CallCheck")
+    desc = (f"Who called from {n['number']} ({n['digits']})? {n['name']} official customer service: "
+            "missed call reasons, scam check, opening hours and how to reach a human. "
             f"Verified {fmt_date(VERIFIED_ON)}.")
     return page(title, desc, root, body, data, url_for(base, n["slug"]), extra, "page-number")
 
@@ -1182,6 +1188,15 @@ def build_directory(data: dict) -> str:
     </form>
     <div class="dir-jump" role="group" aria-label="Jump to a category">{jump}</div>
     {blocks}
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="kicker">Complete guides</p><h2>Official numbers by sector</h2></div>
+      <p class="section-desc">Comparison hubs for bank fraud lines, Canadian bank and CRA numbers, delivery scams and toll-free spoofing.</p>
+    </div>
+    <div class="mini-grid">{''.join(f'<a class="mini-link two-line" href="{root}/guide/{h["slug"]}/index.html"><span>{esc(h["title"])}</span><strong>{esc(h["kicker"])}</strong></a>' for h in HUB_GUIDES)}</div>
   </div>
 </section>
 <section class="section section-note">
@@ -1396,6 +1411,66 @@ def build_terms(data: dict) -> str:
     return page(title, desc, ".", body, data, f"{base}/terms.html", "", "page-doc")
 
 
+def hub_table_html(tbl: dict, data: dict, root: str) -> str:
+    """Build a comparison table for a complete-guide hub.
+
+    Rows with a slug pull the company name, main number and hours from
+    data/numbers.json and link to the detail page. The prefix_counts table
+    counts registered official lines by toll-free prefix at build time.
+    """
+    by_slug = {n["slug"]: n for n in data["numbers"]}
+    total = len(data["numbers"])
+    head = "".join(f'<th scope="col">{esc(c)}</th>' for c in tbl["columns"])
+    rows_html = ""
+    if tbl.get("auto") == "prefix_counts":
+        for spec in tbl.get("prefixes", []):
+            code = spec["code"]
+            matched = [n for n in data["numbers"] if digits_of(n["number"]).startswith(code)]
+            examples = ", ".join(
+                f'{n["name"]} {n["number"]}' for n in matched[:spec.get("example_count", 3)]
+            )
+            share = f"{len(matched) / total * 100:.1f}%" if total else "0.0%"
+            cells = [
+                f'<b class="hub-prefix">{esc(spec.get("label", code))}</b>',
+                f'{len(matched)} <span class="hub-share">{share}</span>',
+                esc(examples) if examples else "—",
+                esc(spec.get("note", "")),
+            ]
+            rows_html += "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+    else:
+        for r in tbl.get("rows", []):
+            n = by_slug.get(r["slug"])
+            if not n:
+                continue
+            link = f'{root}/number/{n["slug"]}/index.html'
+            extras = r.get("extra") or []
+            if isinstance(extras, str):
+                extra_html = esc(extras)
+            else:
+                parts = []
+                for num, label in extras:
+                    parts.append(
+                        f'<span class="hub-alt"><a href="tel:{esc(digits_of(num))}">{esc(num)}</a>'
+                        f'<span class="hub-extra">{esc(label)}</span></span>'
+                    )
+                extra_html = "".join(parts) if parts else "—"
+            hours = esc(r.get("hours") or n["hours"]["weekday"])
+            rows_html += (
+                f'<tr><td><a class="hub-name" href="{link}">{esc(n["name"])}</a></td>'
+                f'<td><a href="tel:{esc(n["tel"])}">{esc(n["number"])}</a></td>'
+                f'<td>{extra_html}</td><td class="hub-hours">{hours}</td>'
+                f'<td><a class="hub-go" href="{link}">Details</a></td></tr>'
+            )
+    heading = f'<h3 class="hub-table-title">{esc(tbl["heading"])}</h3>' if tbl.get("heading") else ""
+    note = f'<p class="hours-note">{esc(tbl["note"])}</p>' if tbl.get("note") else ""
+    hint = '<p class="hub-scroll-hint">Swipe the table sideways to see every column.</p>'
+    return (
+        f'<div class="hub-table-block">{heading}{hint}'
+        f'<div class="ars-table-wrap hub-table-wrap"><table class="ars-table hub-table">'
+        f'<thead><tr>{head}</tr></thead><tbody>{rows_html}</tbody></table></div>{note}</div>'
+    )
+
+
 def build_guide_index(data: dict) -> str:
     base = data["site"]["base_url"]
     cards = "".join(guide_card(g, "..") for g in GUIDES)
@@ -1405,7 +1480,7 @@ def build_guide_index(data: dict) -> str:
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">CallCheck</a><span>/</span><span>Guides</span></nav>
     <p class="kicker">Guides</p>
     <h1>Reading a phone number properly</h1>
-    <p class="page-sub">Twelve plain-English guides: what the toll-free prefixes mean, how a real support call differs from a scam, what tax agencies never ask for, how to get past a phone menu, how to report and block unwanted calls, when a queue is shortest, and how to prepare a billing dispute.</p>
+    <p class="page-sub">{len(GUIDES)} plain-English guides: complete guides to US bank fraud lines, Canadian bank and CRA numbers, delivery scams and toll-free spoofing, plus what prefixes mean, how a real support call differs from a scam, how to report and block unwanted calls, when a queue is shortest, and how to prepare a billing dispute.</p>
   </div>
 </section>
 <section class="section">
@@ -1415,27 +1490,81 @@ def build_guide_index(data: dict) -> str:
 </section>
 </main>"""
     title = "Phone number and missed-call guides | CallCheck"
-    desc = ("Twelve guides to toll-free prefixes, spotting a fake support call, CRA and IRS scam red flags, "
-            "reporting and blocking robocalls, delivery and bank smishing, call-centre timing and billing disputes.")
+    desc = (f"{len(GUIDES)} guides to toll-free prefixes, spotting a fake support call, CRA and IRS scam red flags, "
+            "bank fraud and lost-card numbers, delivery scams, toll-free spoofing, reporting and blocking robocalls, "
+            "call-centre timing and billing disputes.")
     return page(title, desc, "..", body, data, f"{base}/guide/", "", "page-doc")
 
 
 def build_guide(data: dict, g: dict) -> str:
     base = data["site"]["base_url"]
     root = "../.."
+    tables_by_after: dict[int, list[str]] = {}
+    for t in g.get("tables", []):
+        tables_by_after.setdefault(int(t.get("after", 0)), []).append(hub_table_html(t, data, root))
+
     sections = ""
-    for section in g["sections"]:
+    for idx, section in enumerate(g["sections"]):
         h2, paragraphs = section[0], section[1]
         bullets = section[2] if len(section) > 2 else []
         body = "".join(f"<p>{rich(p, root)}</p>" for p in paragraphs)
         if bullets:
             body += '<ul class="prose-list">' + "".join(f"<li>{rich(b, root)}</li>" for b in bullets) + "</ul>"
         sections += f"<h2>{esc(h2)}</h2>{body}"
+        sections += "".join(tables_by_after.get(idx, []))
+
+    extra_head = ""
+    faq = g.get("faq") or []
+    if faq:
+        faq_html = "".join(
+            f'<details class="faq"><summary>{esc(f["q"])}</summary><div class="faq-a">{esc(f["a"])}</div></details>'
+            for f in faq
+        )
+        sections += f'<h2 class="hub-faq-heading">Frequently asked questions</h2><div class="faq-list">{faq_html}</div>'
+        faq_ld = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": f["q"],
+                 "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                for f in faq
+            ],
+        }
+        crumb_ld = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "CallCheck", "item": base + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Guides", "item": base + "/guide/"},
+                {"@type": "ListItem", "position": 3, "name": g["title"], "item": f"{base}/guide/{g['slug']}/"},
+            ],
+        }
+        extra_head = (
+            f'<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>\n'
+            f'<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>'
+        )
+
+    by_slug = {n["slug"]: n for n in data["numbers"]}
+    related_items = g.get("related")
+    if related_items is None and g.get("tables"):
+        seen: set[str] = set()
+        related_items = []
+        for t in g["tables"]:
+            for r in t.get("rows", []):
+                slug = r.get("slug")
+                if slug and slug not in seen and slug in by_slug:
+                    seen.add(slug)
+                    n = by_slug[slug]
+                    related_items.append({
+                        "slug": slug,
+                        "label": f"{n['name']} {n['number']}",
+                        "note": n["category_name"],
+                    })
     related = ""
-    if g.get("related"):
+    if related_items:
         cards = "".join(
             f'<a class="mini-link" href="{root}/number/{r["slug"]}/index.html"><span>{esc(r["label"])}</span><strong>{esc(r["note"])}</strong></a>'
-            for r in g["related"]
+            for r in related_items
         )
         related = f"""<section class="section section-alt">
   <div class="wrap">
@@ -1476,7 +1605,7 @@ def build_guide(data: dict, g: dict) -> str:
 </section>
 </main>"""
     title = f"{g['title']} | CallCheck"
-    return page(title, g["description"], "../..", body, data, f"{base}/guide/{g['slug']}/", "", "page-doc")
+    return page(title, g["description"], "../..", body, data, f"{base}/guide/{g['slug']}/", extra_head, "page-doc")
 
 
 def build_404(data: dict) -> str:
