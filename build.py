@@ -21,7 +21,7 @@ GUIDES = HUB_GUIDES + BASE_GUIDES
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "numbers.json"
 SITE_NAME = "CallCheck"
-VERIFIED_ON = "2026-12-13"
+VERIFIED_ON = "2026-12-18"
 
 # Google Analytics 4 — CallCheck EN property
 GA_MEASUREMENT_ID = "G-N6VDHWW4QX"
@@ -383,6 +383,103 @@ VERDICT = {
 }
 
 
+LEGIT_FALLBACK = {
+    "government-tax": [
+        "Contacts you first by mail or through your online account, not with a cold call demanding payment.",
+        "Gives you a notice, case or reference number you can check yourself on the official website.",
+        "Never asks for gift cards, wire transfers, cryptocurrency or a payment-app transfer.",
+    ],
+    "banks-cards": [
+        "Already sees your account activity and never asks for your full password or a one-time code read aloud.",
+        "Calls about a specific transaction, card alert or application you started.",
+        "Never asks you to move money to a 'safe account' or to send money to yourself to stop fraud.",
+    ],
+    "telecom": [
+        "Calls about an account you hold, a bill, a service ticket or an appointment you booked.",
+        "Never asks for a gift card, crypto or remote-access software to fix service or issue a refund.",
+        "Leaves a message, app notice or callback you can verify inside your own account.",
+    ],
+    "shipping": [
+        "Uses the tracking number you already have, not a link texted out of the blue.",
+        "Never asks for a payment by gift card or payment app to release a parcel.",
+        "Leaves a notice or updates the tracking page you can open yourself.",
+    ],
+    "tech-shopping": [
+        "Writes from your order page, app or the email address on your account, not from a cold caller demanding gift cards.",
+        "Already has your order number and never asks for your password or a code read aloud.",
+        "Sends refunds to the original payment method, not to an app it tells you to download.",
+    ],
+    "airlines-auto": [
+        "Calls about a booking, flight, rental or claim you have open.",
+        "Never asks you to pay a fee by gift card or payment app to keep a seat or release a vehicle.",
+        "Publishes the number on its own site, so you can hang up and dial it yourself.",
+    ],
+    "insurance": [
+        "Calls about a policy, quote or claim you already opened.",
+        "Never asks for a payment to 'activate' coverage by gift card or payment app.",
+        "Assigns a claim or reference number you can check on the official site or app.",
+    ],
+}
+
+HINT_FALLBACK = {
+    "government-tax": "No real agency asks for gift cards or crypto by phone.",
+    "banks-cards": "Your bank never asks for a read-aloud code or a 'safe account' transfer.",
+    "telecom": "No real carrier asks for gift cards to fix service or give a refund.",
+    "shipping": "Real couriers never ask for a payment to release a parcel.",
+    "tech-shopping": "No real order line asks for gift cards or a code read aloud.",
+    "airlines-auto": "No real airline or rental line takes gift cards to hold a seat.",
+    "insurance": "No real insurer asks for gift cards to keep coverage active.",
+}
+
+# Lines whose first keypad shortcut is worth showing in the three-second strip.
+def entry_red_flags(n: dict) -> list[str]:
+    return n.get("red_flags") or n.get("scam", [])[:4]
+
+
+def entry_legit(n: dict) -> list[str]:
+    return n.get("legit") or LEGIT_FALLBACK.get(n["category"], [])
+
+
+def entry_scam_hint(n: dict) -> str:
+    return n.get("scam_hint") or HINT_FALLBACK[n["category"]]
+
+
+def quick_human(n: dict) -> str:
+    rows = (n.get("human") or {}).get("rows") or []
+    if rows:
+        first = rows[0]["keys"]
+        return first if len(first) <= 46 else first[:45].rstrip() + "…"
+    return "No published shortcut; see below"
+
+
+def balanced_numbers(data: dict, items: list[dict] | None = None) -> list[dict]:
+    """US and Canadian entries interleaved so the first screen is not one country only."""
+    pool = list(data["numbers"] if items is None else items)
+    us = [n for n in pool if n["country"] == "US"]
+    ca = [n for n in pool if n["country"] == "CA"]
+    out: list[dict] = []
+    i = j = 0
+    while i < len(us) or j < len(ca):
+        if i < len(us):
+            out.append(us[i]); i += 1
+        if j < len(ca):
+            out.append(ca[j]); j += 1
+    return out
+
+
+def featured_quick(data: dict) -> list[dict]:
+    """The 'Most searched' chips: US and Canadian core lines side by side."""
+    wanted = ["irs-1-800-829-1040", "cra-1-800-959-8281", "chase-1-800-935-9935",
+              "service-canada-1-800-622-6232", "usps-1-800-275-8777", "rogers-1-888-764-3771"]
+    by_slug = {n["slug"]: n for n in data["numbers"]}
+    picks = [by_slug[x] for x in wanted if x in by_slug]
+    if len(picks) < 6:
+        seen = {n["slug"] for n in picks}
+        rest = [n for n in data["numbers"] if n.get("popular") and n["slug"] not in seen]
+        picks += balanced_numbers(data, rest)[: 6 - len(picks)]
+    return picks[:6]
+
+
 def load() -> dict:
     with DATA.open(encoding="utf-8") as f:
         data = json.load(f)
@@ -554,6 +651,7 @@ def number_card(n: dict, root: str, cat: dict) -> str:
   <strong class="num-card-name">{esc(n['name'])}</strong>
   <span class="num-card-phone">{esc(local_number(n['number']))}</span>
   <span class="num-card-desc">{esc(n['tagline'])}</span>
+  <span class="num-card-scam">{esc(entry_scam_hint(n))}</span>
   <span class="num-card-go">Official number &amp; hours<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></span>
 </a>"""
 
@@ -629,12 +727,12 @@ def build_index(data: dict) -> str:
     base = data["site"]["base_url"]
     root = "."
     cat_map = {c["slug"]: c for c in data["categories"]}
-    popular = [n for n in data["numbers"] if n.get("popular")][:6]
+    popular = featured_quick(data)
     other_by_slug: dict[str, list[tuple[dict, str]]] = {}
     for n, a, nat in other_number_rows(data):
         other_by_slug.setdefault(n["slug"], []).append((a, nat))
     all_cards = ""
-    for n in data["numbers"]:
+    for n in balanced_numbers(data):
         all_cards += number_card(n, root, cat_map[n["category"]])
         for a, nat in other_by_slug.get(n["slug"], []):
             all_cards += other_number_card(n, a, nat, root, cat_map[n["category"]])
@@ -654,7 +752,7 @@ def build_index(data: dict) -> str:
 
     cat_sections = ""
     for c in data["categories"]:
-        items = [n for n in data["numbers"] if n["category"] == c["slug"]]
+        items = balanced_numbers(data, [n for n in data["numbers"] if n["category"] == c["slug"]])
         links = "".join(
             f'<a class="mini-link" href="{root}/{path_for(n["slug"])}index.html">'
             f'<span>{esc(n["name"])}</span><strong>{esc(local_number(n["number"]))}</strong></a>'
@@ -684,7 +782,7 @@ def build_index(data: dict) -> str:
     </form>
     <div class="quick-row">
       <span class="quick-label">Most searched</span>
-      {''.join(f'<a class="quick" href="{root}/{path_for(n["slug"])}index.html">{esc(n["name"])} <b>{esc(local_number(n["number"]))}</b></a>' for n in popular[:5])}
+      {''.join(f'<a class="quick" href="{root}/{path_for(n["slug"])}index.html">{esc(n["name"])} <b>{esc(local_number(n["number"]))}</b></a>' for n in popular)}
     </div>
     <ul class="hero-facts">
       <li><strong>{len(data['numbers'])}</strong><span>official numbers</span></li>
@@ -810,7 +908,7 @@ def build_category(data: dict, cat: dict) -> str:
     base = data["site"]["base_url"]
     root = "../.."
     cat_map = {c["slug"]: c for c in data["categories"]}
-    items = [n for n in data["numbers"] if n["category"] == cat["slug"]]
+    items = balanced_numbers(data, [n for n in data["numbers"] if n["category"] == cat["slug"]])
     cards = "".join(number_card(n, root, cat_map[n["category"]]) for n in items)
 
     body = f"""<main>
@@ -840,12 +938,12 @@ def build_category(data: dict, cat: dict) -> str:
     return page(title, desc, root, body, data, f"{base}/category/{cat['slug']}/", "", "page-cat")
 
 
-def timing_block(n: dict, cat: dict, root: str) -> str:
-    """Where the queue is quiet, plus the tips specific to this line.
+def reach_human_block(n: dict, cat: dict, root: str, human_html: str) -> str:
+    """Skip the hold: published keypad shortcuts, what to say and the quietest window.
 
-    The quiet and busy rows are labelled as a sector tendency on the page, because
-    they are not this company's published wait times. The per-entry note and tips
-    come from the entry's own documented channels and menu behaviour.
+    The shortcut rows and the tip list come from the entry's own documented channels.
+    Quiet and busy rows are labelled as a sector tendency, because they are not this
+    company's published wait times.
     """
     wd = n["hours"]["weekday"]
     rows = []
@@ -881,14 +979,20 @@ def timing_block(n: dict, cat: dict, root: str) -> str:
         links_html = ('<p class="hours-note">Related guides: '
                       + " · ".join(
                           f'<a href="{root}/guide/{g["slug"]}/index.html">{esc(g["title"])}</a>'
-                          for g in guide_links)
+                          for g in guide_links
+                      )
                       + ".</p>")
-    return f"""<section class="content-block" id="timing">
-        <h2>Calling at the right time</h2>
+    return f"""<section class="content-block" id="skip-hold">
+        <h2>Skip the hold: reach a human faster</h2>
+        <p class="muted">The shortcuts below are the ones this page could confirm; where a line publishes no shortcut,
+        the page says so rather than guessing a keypad sequence. Say the topic first, then ask for a representative if
+        the menu loops.</p>
+        {human_html}
+        {tips_html}
+        <h3>When to call</h3>
         <dl class="timing-box">{rows_html}</dl>
         <p class="hours-note">Quiet and busy windows are a general tendency across call centres in this sector, not
-        wait times that {esc(n['name'])} publishes. The hours table above is the published schedule; this is judgement.</p>
-        {tips_html}
+        wait times that {esc(n['name'])} publishes. The hours table is the published schedule; this is judgement.</p>
         {links_html}
       </section>"""
 
@@ -914,6 +1018,13 @@ def build_number(data: dict, n: dict) -> str:
     related = related[:4]
     faq = faq_with_weekend(n)
     inquiries = "".join(f'<li class="tag-chip">{esc(c)}</li>' for c in inquiry_chips(n))
+    red_flags_html = "".join(f"<li>{esc(x)}</li>" for x in entry_red_flags(n))
+    legit_html = "".join(f"<li>{esc(x)}</li>" for x in entry_legit(n))
+    triage = f"""<div class="triage" role="group" aria-label="Three-second scam check">
+      <div class="triage-item triage-official"><span>Official line</span><b>Published on the {esc(n['name'])} site</b></div>
+      <div class="triage-item triage-flag"><span>Hang up if they ask</span><b>{esc(entry_scam_hint(n))}</b></div>
+      <div class="triage-item triage-human"><span>Skip the hold</span><b>{esc(quick_human(n))}</b></div>
+    </div>"""
 
     hero_reasons = "".join(
         f'<li><span class="reason-no">{i}</span><div><strong>{esc(r["title"])}</strong><p>{esc(r["detail"])}</p></div></li>'
@@ -1018,12 +1129,14 @@ def build_number(data: dict, n: dict) -> str:
           <span class="phone-sub">{esc(n['country_label'])} · {esc(alias_line(n))} · {esc(hours_short(n))}</span>
         </h1>
         <p class="detail-tagline">{esc(n['tagline'])}</p>
+        {triage}
         <div class="lead-actions">
           <a class="btn btn-call" href="tel:{esc(n['tel'])}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.4 4.2-2 1.5a12 12 0 0 0 5.8 5.8l1.5-2 4.2 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
             Call this number
           </a>
-          <a class="btn btn-ghost" href="#scams">Scam warnings</a>
+          <a class="btn btn-ghost" href="#scam-check">Is this call a scam?</a>
+          <a class="btn btn-ghost" href="#skip-hold">Skip the hold</a>
         </div>
       </div>
       <div class="reason-panel">
@@ -1057,17 +1170,31 @@ def build_number(data: dict, n: dict) -> str:
         <ul class="tag-chips">{inquiries}</ul>
       </section>
 
+      <section class="content-block" id="scam-check">
+        <h2>Scam or real? The 10-second check</h2>
+        <p class="muted">Caller ID can show this exact number even when a scammer is behind it. Judge the call by what
+        the caller asks for, not by the number on screen.</p>
+        <div class="scam-compare">
+          <div class="scam-side scam-side-red">
+            <h3><span aria-hidden="true">✕</span> Hang up if the caller…</h3>
+            <ul>{red_flags_html}</ul>
+          </div>
+          <div class="scam-side scam-side-green">
+            <h3><span aria-hidden="true">✓</span> What the real {esc(n['name'])} does</h3>
+            <ul>{legit_html}</ul>
+          </div>
+        </div>
+        <p class="scam-rule"><b>Still unsure?</b> Hang up and dial <a href="tel:{esc(n['tel'])}">{esc(n['number'])}</a>
+        yourself. If the caller wants gift cards, crypto, a wire transfer, remote access or a code read aloud, it is a
+        scam — no real support line asks for that.</p>
+      </section>
+
       <section class="content-block" id="hours">
         <h2>Official hours</h2>
         {hours_table(n)}
       </section>
 
-      {timing_block(n, cat, root)}
-
-      <section class="content-block" id="human">
-        <h2>How to reach a human</h2>
-        {human}
-      </section>
+      {reach_human_block(n, cat, root, human)}
 
       <section class="content-block" id="scams">
         <h2>Common scam &amp; spoofing warnings</h2>
@@ -1117,7 +1244,9 @@ def build_number(data: dict, n: dict) -> str:
       </div>
       <div class="aside-card aside-safety">
         <p class="aside-title">Spot-check</p>
-        <p>Caller ID can be faked. If the caller wants gift cards, crypto, a wire transfer, remote access or a code read aloud, hang up and dial the number above yourself.</p>
+        <p><b>Real line?</b> Dial {esc(n['number'])} yourself, or open the official page linked below the article.</p>
+        <p><b>Scam?</b> Caller ID can be faked. If the caller wants gift cards, crypto, a wire, remote access or a code read aloud, hang up.</p>
+        <a class="text-link" href="#scam-check">Open the 10-second scam check</a>
       </div>
     </aside>
   </div>
@@ -1152,7 +1281,7 @@ def build_directory(data: dict) -> str:
 
     blocks = ""
     for c in data["categories"]:
-        items = [n for n in data["numbers"] if n["category"] == c["slug"]]
+        items = balanced_numbers(data, [n for n in data["numbers"] if n["category"] == c["slug"]])
         rows = "".join(dir_row(n, root) for n in items)
         blocks += f"""<section class="dir-block" id="dir-{c['slug']}">
   <div class="dir-block-head">

@@ -775,3 +775,38 @@ img, svg { display: block; }
   .dir-block-head { grid-template-columns: 1fr; }
   .dir-block-head .text-link { grid-column: 1; grid-row: auto; margin-top: 6px; }
 }
+
+/* ---------------------------------------------------------------- scam triage & skip-the-hold */
+.triage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; max-width: 640px; }
+.triage-item { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fbfcfe; }
+.triage-item span { display: block; margin-bottom: 3px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: #7b8c9e; }
+.triage-item b { display: block; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.triage-official { background: var(--green-soft); border-color: #cbe7d8; }
+.triage-official b { color: #0b5a41; }
+.triage-flag { background: var(--red-soft); border-color: #f6d7d4; }
+.triage-flag b { color: #7a271a; }
+.triage-human b { color: var(--navy); }
+
+.num-card-scam { display: flex; align-items: flex-start; gap: 6px; padding: 6px 8px; border-radius: 6px; background: var(--red-soft); border: 1px solid #f6d7d4; color: #7a271a; font-size: 12px; line-height: 1.45; }
+.num-card-scam::before { content: "!"; flex: 0 0 auto; width: 15px; height: 15px; margin-top: 1px; border-radius: 50%; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; display: grid; place-items: center; font-family: var(--num); }
+
+.scam-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.scam-side { min-width: 0; padding: 16px 16px 14px; border-radius: 9px; border: 1px solid; }
+.scam-side h3 { display: flex; align-items: flex-start; gap: 6px; margin: 0 0 10px; font-size: 14.5px; font-weight: 700; line-height: 1.4; }
+.scam-side h3 span { flex: 0 0 auto; }
+.scam-side ul { display: flex; flex-direction: column; gap: 7px; }
+.scam-side li { position: relative; padding-left: 18px; font-size: 13.8px; line-height: 1.6; }
+.scam-side-red { background: var(--red-soft); border-color: #f6d7d4; color: #7a271a; }
+.scam-side-red li::before { content: "✕"; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--red); }
+.scam-side-green { background: var(--green-soft); border-color: #cbe7d8; color: #0b5a41; }
+.scam-side-green li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 800; color: var(--green); }
+.scam-rule { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--amber-soft); border: 1px solid #f0d9ae; font-size: 13.8px; line-height: 1.7; color: #4d3a17; }
+.scam-rule b { color: #7a4a06; }
+.scam-rule a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.aside-safety p + p { margin-top: 8px; }
+.aside-safety .text-link { margin-top: 10px; font-size: 12.5px; }
+
+@media (max-width: 760px) {
+  .triage { grid-template-columns: 1fr; }
+  .scam-compare { grid-template-columns: 1fr; }
+}
