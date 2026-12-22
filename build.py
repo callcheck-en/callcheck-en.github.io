@@ -67,9 +67,8 @@ def rich(text: str, root: str) -> str:
             href = f"{root}/{target.lstrip('/')}"
             out.append(f'<a href="{esc(href)}">{label}</a>')
         else:
-            href = f"{root}/{target.lstrip('/')}"
-            if not href.endswith("index.html"):
-                href = href.rstrip("/") + "/index.html"
+            # Directory pages end in a slash, the same form as canonical and sitemap.xml.
+            href = f"{root}/{target.lstrip('/')}".rstrip("/") + "/"
             out.append(f'<a href="{esc(href)}">{label}</a>')
         last = m.end()
     out.append(esc(text[last:]))
@@ -114,6 +113,183 @@ def hours_short(n: dict) -> str:
     if wd.startswith("Check official site"):
         return "Hours: check official site"
     return wd
+
+
+# ---------------------------------------------------------------- SEO: title, description, links
+
+# Short names used only in the <title> and meta description, where the full
+# name would push the title past 60 characters. Visible headings keep n["name"].
+SEO_NAME_OVERRIDES = {
+    "Canada Revenue Agency (CRA)": "CRA",
+    "Florida Power & Light (FPL)": "Florida Power & Light",
+    "Apple Support (United States)": "Apple Support US",
+    "Federal Trade Commission (FTC)": "FTC",
+    "IRS (Internal Revenue Service)": "IRS",
+    "PG&E (Pacific Gas and Electric)": "PG&E",
+    "Service Canada (1 800 O-Canada)": "Service Canada",
+    "Spectrum (Charter Communications)": "Spectrum",
+    "Southern California Edison (SCE)": "SCE",
+    "Social Security Administration (SSA)": "Social Security (SSA)",
+    "HealthCare.gov Marketplace Call Center": "HealthCare.gov",
+    "Marriott Customer Care (Marriott Bonvoy)": "Marriott Bonvoy",
+    "Federal Student Aid Information Center (FAFSA)": "FAFSA Student Aid",
+    "U.S. Equal Employment Opportunity Commission (EEOC)": "EEOC",
+    "U.S. Department of Veterans Affairs — VA Benefits Hotline": "VA Benefits Hotline",
+    "National Passport Information Center (U.S. State Department)": "National Passport Center",
+    "Social Security Fraud Hotline (SSA Office of the Inspector General)": "SSA Fraud Hotline",
+    "IRCC Client Support Centre": "IRCC",
+    "Navy Federal Credit Union": "Navy Federal",
+    "Toyota Motor Sales, U.S.A.": "Toyota",
+}
+
+# Meta title and description for each guide. The long on-page title stays in the
+# guide copy; these are the shorter versions for search results and cards.
+GUIDE_SEO = {
+    "us-bank-fraud-department-numbers": (
+        "US Bank Fraud & Lost Card Numbers: Official | CallCheck",
+        "Official US bank fraud, lost-card and customer-service numbers for Chase, Bank of America, "
+        "Wells Fargo, Citi, American Express, Capital One and more."),
+    "canada-bank-official-customer-service": (
+        "Canadian Bank & CRA Customer Service | CallCheck",
+        "Official customer-service, lost-card and fraud numbers for Canada's big banks — TD, RBC, "
+        "Scotiabank, BMO, CIBC — plus CRA, Service Canada and IRCC."),
+    "us-delivery-scam-vs-official-numbers": (
+        "USPS, UPS, FedEx & Amazon Official Numbers | CallCheck",
+        "Official USPS, UPS, FedEx, DHL and Amazon numbers compared with the fake 'delivery problem' "
+        "texts and calls that impersonate them."),
+    "toll-free-800-888-scam-check-guide": (
+        "1-800, 1-888 Missed Calls: Official vs Scam | CallCheck",
+        "Missed a call from 1-800, 1-888 or 1-877? How toll-free prefixes work and how to tell official "
+        "customer service from caller ID spoofing."),
+    "toll-free-prefixes": (
+        "Toll-Free Prefixes: 800, 888, 877 & More | CallCheck",
+        "What each 1-8xx toll-free prefix means, why US and Canadian numbers share the same codes, and "
+        "what 900 and 8xx lookalike numbers are."),
+    "scam-vs-legit": (
+        "1-800 Call: Legit or Scam? How to Tell | CallCheck",
+        "A practical checklist for judging a support call: what real call centres ask for, what they "
+        "never ask for, and the requests that should end a call."),
+    "cra-irs-scams": (
+        "CRA & IRS Phone Scam Red Flags | CallCheck",
+        "The things the CRA and IRS never do by phone, how their real contact works, and what to do if "
+        "you already gave information to a caller."),
+    "skip-hold-times": (
+        "Skip Phone Menus & Reach a Real Person | CallCheck",
+        "How phone menus route calls, what works to reach a real agent, when to ask for a callback, and "
+        "the times of day when queues are shortest."),
+    "missed-call-steps": (
+        "Missed Call From an Unknown Number? 5 Steps | CallCheck",
+        "A five-step routine for a missed call from an unknown number: check the voicemail, identify the "
+        "number, decide whether to call back and protect your info."),
+    "report-scam-calls": (
+        "How to Report a Scam Call in the US & Canada | CallCheck",
+        "Which agency takes which report (FTC, FCC, Canadian Anti-Fraud Centre, CRTC), what to write "
+        "down, and what a report can realistically achieve."),
+    "block-robocalls": (
+        "How to Block Spam Calls on iPhone & Android | CallCheck",
+        "iOS call screening, Android spam protection, Pixel Call Screen and what AT&T, T-Mobile, "
+        "Verizon, Bell, Rogers and Telus offer to block spam calls."),
+    "delivery-bank-smishing": (
+        "Delivery & Bank Text Scams: What to Check | CallCheck",
+        "How USPS, UPS, FedEx and Canada Post delivery texts work, what a bank smishing message looks "
+        "like, and what to do if you already tapped the link."),
+    "unknown-area-codes": (
+        "Unknown Area Code? What a Missed Call Means | CallCheck",
+        "Why an unfamiliar area code proves nothing, how neighbour spoofing works, and the number "
+        "patterns that cost money to call back."),
+    "best-times-to-call": (
+        "Best Times to Call Banks, Airlines & the IRS | CallCheck",
+        "The weekly shape of a call centre queue, which organisations publish wait times, and the "
+        "windows that make sense for banks, airlines, the IRS and CRA."),
+    "billing-dispute-prep": (
+        "Cancel a Subscription or Dispute a Charge | CallCheck",
+        "How to decide what you are asking for, the details a cancellation needs, and the difference "
+        "between a billing dispute and a chargeback."),
+    "caller-id-spoofing": (
+        "Caller ID Spoofing: Why Official Numbers Show Up | CallCheck",
+        "What caller ID carries, what STIR/SHAKEN changed, how scammers display a bank's real number, "
+        "and the three signals a display can never fake."),
+}
+
+# Shared social card. 1200x630 PNG at assets/og-callcheck-en.png.
+OG_IMAGE_PATH = "/assets/og-callcheck-en.png"
+OG_IMAGE_ALT = "CallCheck — Who called you? Official US and Canada support numbers"
+
+
+def esc_len(text: str) -> int:
+    """Length of the string as it lands in HTML (escaped), which is what crawlers see."""
+    return len(esc(text))
+
+
+def seo_name(n: dict) -> str:
+    return SEO_NAME_OVERRIDES.get(n["name"], n["name"])
+
+
+def compact_hours(wd: str) -> str:
+    """Short form of a weekday hours string for the meta description."""
+    if wd.startswith("24 hours"):
+        extra = wd[len("24 hours"):].strip()
+        if extra in ("(claims)", "(emergency line)"):
+            return "24/7 " + extra[1:-1]
+        return "24/7"
+    if wd.startswith("Check official site"):
+        return "hours vary"
+    if "Business hours: routed" in wd:
+        return "varies by local agent"
+    s = wd.split(";")[0].replace("24 hours", "24/7")
+    s = re.sub(r"\([^)]*\)", "", s)
+    s = re.sub(r"^(Sales|Agents|Live|Business hours):\s*", "", s)
+    s = re.sub(r"(\d+):00", r"\1", s)
+    s = s.replace(" a.m.", "am").replace(" p.m.", "pm").replace(" a.m", "am").replace(" p.m", "pm")
+    s = s.replace(" local time", "").replace(" hours", "h")
+    for day in ("Mon–Fri, ", "Mon–Sat, ", "Mon–Sun, ", "Mon–Thu, ", "Tue–Wed, ", "Daily, "):
+        s = s.replace(day, day.replace(", ", " "))
+    return s.strip(" ,")
+
+
+def fit_tagline(tag: str, limit: int) -> str:
+    """Longest clean cut of a tagline that fits the character budget."""
+    if esc_len(tag) <= limit:
+        return tag
+    candidates = [tag]
+    for sep in (" and ", ", ", " for ", " with ", " or "):
+        idx = len(tag)
+        while True:
+            idx = tag.rfind(sep, 0, idx)
+            if idx < 12:
+                break
+            candidates.append(tag[:idx].rstrip(" ,;:"))
+    fits = [c for c in candidates if esc_len(c) <= limit]
+    if fits:
+        return max(fits, key=len)
+    words = tag.split(" ")
+    while len(words) > 1 and esc_len(" ".join(words)) > limit:
+        words.pop()
+    return " ".join(words).rstrip(" ,;:")
+
+
+def number_seo_title(n: dict) -> str:
+    name = seo_name(n)
+    for suffix in (" Official Number", " Official"):
+        title = f"{n['number']} {name}{suffix} | CallCheck"
+        if esc_len(title) <= 60:
+            return title
+    return f"{n['number']} {name} Official | CallCheck"
+
+
+def number_seo_description(n: dict) -> str:
+    name = seo_name(n)
+    hrs = compact_hours(n["hours"]["weekday"])
+    head = f"{n['number']} is the {name} official line: "
+    tails = (" Scam check and callback tips.", " Scam check.")
+    for tail in tails:
+        full = head + n["tagline"] + f". Hours: {hrs}." + tail
+        if esc_len(full) <= 158:
+            return full
+    tail = tails[-1]
+    limit = 158 - esc_len(head) - esc_len(f". Hours: {hrs}." + tail)
+    tag = fit_tagline(n["tagline"], limit)
+    return head + tag + f". Hours: {hrs}." + tail
 
 
 # ---------------------------------------------------------------- common inquiry chips
@@ -597,7 +773,9 @@ def footer(data: dict, root: str) -> str:
 
 
 def page(title: str, description: str, root: str, body: str, data: dict,
-         canonical: str, extra_head: str = "", body_class: str = "") -> str:
+         canonical: str, extra_head: str = "", body_class: str = "",
+         robots: str = "index,follow") -> str:
+    og_image = data["site"]["base_url"] + OG_IMAGE_PATH
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -605,7 +783,7 @@ def page(title: str, description: str, root: str, body: str, data: dict,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="{robots}">
 {GA_SNIPPET}
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
@@ -614,6 +792,12 @@ def page(title: str, description: str, root: str, body: str, data: dict,
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(OG_IMAGE_ALT)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_image}">
 <meta name="theme-color" content="#0E2C4A">
 <link rel="icon" href="{root}/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -890,9 +1074,9 @@ def build_index(data: dict) -> str:
 </section>
 </main>"""
 
-    title = "CallCheck — Who called me? Official support numbers for the US & Canada"
+    title = "CallCheck — Who Called Me? Official US & Canada Numbers"
     desc = (f"Look up a missed call across {len(data['numbers'])} official US and Canadian support lines. "
-            "See the published number, real opening hours, why they call, and the scam patterns to watch.")
+            "See hours, why they call, and the scam patterns to watch.")
     extra = f"""<script type="application/ld+json">{json.dumps({
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -933,8 +1117,9 @@ def build_category(data: dict, cat: dict) -> str:
 </section>
 </main>"""
 
-    title = f"{cat['name']} phone numbers — official support lines | CallCheck"
-    desc = f"{cat['description']}. {len(items)} verified US and Canadian support numbers with hours, call reasons and scam warnings."
+    title = f"{cat['name']} official phone numbers | CallCheck"
+    desc = (f"{cat['description']}. {len(items)} verified official US and Canadian lines with hours, "
+            "call reasons and scam checks.")
     return page(title, desc, root, body, data, f"{base}/category/{cat['slug']}/", "", "page-cat")
 
 
@@ -1253,11 +1438,8 @@ def build_number(data: dict, n: dict) -> str:
 </section>
 </main>"""
 
-    title = (f"{n['number']} {n['name']} Official Customer Service — "
-             "Missed Call & Scam Check | CallCheck")
-    desc = (f"Who called from {n['number']} ({n['digits']})? {n['name']} official customer service: "
-            "missed call reasons, scam check, opening hours and how to reach a human. "
-            f"Verified {fmt_date(VERIFIED_ON)}.")
+    title = number_seo_title(n)
+    desc = number_seo_description(n)
     return page(title, desc, root, body, data, url_for(base, n["slug"]), extra, "page-number")
 
 
@@ -1362,7 +1544,7 @@ def build_directory(data: dict) -> str:
     extra = (f'<script type="application/ld+json">{json.dumps(list_ld, ensure_ascii=False)}</script>\n'
              f'<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>')
 
-    title = f"All {total} official support numbers · Hours at a glance | CallCheck EN"
+    title = f"All {total} official support numbers & hours | CallCheck"
     desc = (f"Every support number CallCheck checks in the US and Canada — {total} lines across "
             f"{len(data['categories'])} categories, with the published number and the hours each is answered.")
     return page(title, desc, root, body, data, f"{base}/directory.html", extra, "page-doc page-directory")
@@ -1495,7 +1677,8 @@ def build_contact(data: dict) -> str:
 </section>
 </main>"""
     title = "Contact & corrections | CallCheck"
-    desc = "Report a wrong number or opening hours to CallCheck, or ask a question about a missed-call lookup."
+    desc = ("Report a wrong number, opening hours or a missing support line to CallCheck, or ask a question "
+            "about a missed-call lookup in the US or Canada.")
     return page(title, desc, ".", body, data, f"{base}/contact.html", "", "page-doc")
 
 
@@ -1618,10 +1801,9 @@ def build_guide_index(data: dict) -> str:
   </div>
 </section>
 </main>"""
-    title = "Phone number and missed-call guides | CallCheck"
-    desc = (f"{len(GUIDES)} guides to toll-free prefixes, spotting a fake support call, CRA and IRS scam red flags, "
-            "bank fraud and lost-card numbers, delivery scams, toll-free spoofing, reporting and blocking robocalls, "
-            "call-centre timing and billing disputes.")
+    title = "Phone Number & Missed-Call Guides | CallCheck"
+    desc = (f"{len(GUIDES)} plain-English guides to toll-free prefixes, fake support calls, CRA and IRS red "
+            "flags, delivery scams, robocalls, call timing and billing disputes.")
     return page(title, desc, "..", body, data, f"{base}/guide/", "", "page-doc")
 
 
@@ -1733,8 +1915,8 @@ def build_guide(data: dict, g: dict) -> str:
   </div>
 </section>
 </main>"""
-    title = f"{g['title']} | CallCheck"
-    return page(title, g["description"], "../..", body, data, f"{base}/guide/{g['slug']}/", extra_head, "page-doc")
+    title, desc = GUIDE_SEO.get(g["slug"], (f"{g['title']} | CallCheck", g["description"]))
+    return page(title, desc, "../..", body, data, f"{base}/guide/{g['slug']}/", extra_head, "page-doc")
 
 
 def build_404(data: dict) -> str:
@@ -1751,8 +1933,11 @@ def build_404(data: dict) -> str:
   </div>
 </section>
 </main>"""
-    return page("Page not found | CallCheck", "That page does not exist on CallCheck.",
-                "", body, data, data["site"]["base_url"] + "/404.html", "", "page-404")
+    return page("Page not found | CallCheck",
+                "That page does not exist on CallCheck. Search the number that called or start again from the "
+                "home page and number lookup.",
+                "", body, data, data["site"]["base_url"] + "/404.html", "", "page-404",
+                robots="noindex, follow")
 
 
 def build_sitemap(data: dict) -> str:
@@ -1786,8 +1971,23 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 """
 
 
+DIR_INDEX_LINK_RE = re.compile(r'((?:href|action)=")([^"]*?)index\.html(#[^"]*)?"')
+
+
+def normalize_directory_links(markup: str) -> str:
+    """Point directory links at .../ instead of .../index.html, matching canonical and sitemap.xml."""
+    def repl(m: re.Match) -> str:
+        prefix = m.group(2)
+        if not prefix.endswith("/"):
+            return m.group(0)
+        return f'{m.group(1)}{prefix}{m.group(3) or ""}"'
+    return DIR_INDEX_LINK_RE.sub(repl, markup)
+
+
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix.lower() == ".html":
+        text = normalize_directory_links(text)
     path.write_text(text, encoding="utf-8")
 
 
