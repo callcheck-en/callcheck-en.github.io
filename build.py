@@ -121,7 +121,7 @@ def hours_short(n: dict) -> str:
 # name would push the title past 60 characters. Visible headings keep n["name"].
 SEO_NAME_OVERRIDES = {
     "Canada Revenue Agency (CRA)": "CRA",
-    "Florida Power & Light (FPL)": "Florida Power & Light",
+    "Florida Power & Light (FPL)": "FPL",
     "Apple Support (United States)": "Apple Support US",
     "Federal Trade Commission (FTC)": "FTC",
     "IRS (Internal Revenue Service)": "IRS",
