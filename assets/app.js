@@ -197,8 +197,9 @@
         c.classList.toggle("is-active", c.getAttribute("data-country") === country);
       });
       currentCountry = country;
-      filter();
     }
+    // Draw the starting state: one card per listed number, "other numbers" wait for a search.
+    filter();
   }
 
   // A number offered from the lookup arrives here so the mail it opens already names it.
@@ -245,4 +246,117 @@
       }
     });
   });
+  // ------------------------------------------------------------- directory page
+  // The directory lists every organisation once. These controls filter that same
+  // list in place; the form still points at the home lookup when JavaScript is off.
+  var dirListing = document.getElementById("dir-listing");
+  if (dirListing) {
+    var dirRows = Array.prototype.slice.call(dirListing.querySelectorAll(".dir-row[data-search]"));
+    var dirBlocks = Array.prototype.slice.call(dirListing.querySelectorAll(".dir-block"));
+    var dirInput = document.getElementById("dir-q");
+    var dirForm = document.getElementById("dir-search-form");
+    var dirResult = document.getElementById("dir-result-line");
+    var dirEmpty = document.getElementById("dir-empty");
+    var dirCatChips = Array.prototype.slice.call(document.querySelectorAll(".dir-chip-cat"));
+    var dirCountryChips = Array.prototype.slice.call(document.querySelectorAll(".dir-chip-country"));
+    var dirCat = "all";
+    var dirCountry = "all";
+    var dirTotal = dirRows.length;
+
+    var dirFilter = function () {
+      var raw = dirInput ? dirInput.value.trim() : "";
+      var q = norm(raw);
+      var shown = 0;
+
+      dirRows.forEach(function (row) {
+        var okCat = dirCat === "all" || row.getAttribute("data-cat") === dirCat;
+        var okCountry = dirCountry === "all" || row.getAttribute("data-country") === dirCountry;
+        var okText = !q || norm(row.getAttribute("data-search")).indexOf(q) !== -1;
+        var show = okCat && okCountry && okText;
+        row.hidden = !show;
+        if (show) shown += 1;
+      });
+
+      dirBlocks.forEach(function (block) {
+        var rows = Array.prototype.slice.call(block.querySelectorAll(".dir-row[data-search]"));
+        var visible = rows.filter(function (r) { return !r.hidden; }).length;
+        block.hidden = visible === 0;
+        var count = block.querySelector(".dir-count");
+        if (count) {
+          var full = Number(block.getAttribute("data-count")) || rows.length;
+          count.textContent = visible === full ? full + " numbers" : visible + " of " + full;
+        }
+      });
+
+      if (dirEmpty) dirEmpty.hidden = shown !== 0;
+
+      if (dirResult) {
+        var activeParts = [];
+        if (dirCountry !== "all") {
+          var cc = dirCountryChips.filter(function (c) { return c.classList.contains("is-active"); })[0];
+          if (cc) activeParts.push(esc(cc.textContent.replace(/\s+\d+$/, "").trim()));
+        }
+        if (dirCat !== "all") {
+          var ac = dirCatChips.filter(function (c) { return c.classList.contains("is-active"); })[0];
+          if (ac) activeParts.push(esc(ac.textContent.replace(/\s+\d+$/, "").trim()));
+        }
+        var prefix = activeParts.length ? activeParts.join(" &middot; ") + " &mdash; " : "";
+        if (q) {
+          dirResult.innerHTML = prefix + "<b>" + shown + "</b> of " + dirTotal + " numbers match &ldquo;" + esc(raw) + "&rdquo;";
+        } else if (activeParts.length) {
+          dirResult.innerHTML = prefix + "<b>" + shown + "</b> of " + dirTotal + " numbers";
+        } else {
+          dirResult.innerHTML = "Showing all <b>" + dirTotal + "</b> numbers";
+        }
+      }
+    };
+
+    dirCatChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        dirCatChips.forEach(function (c) { c.classList.remove("is-active"); });
+        chip.classList.add("is-active");
+        dirCat = chip.getAttribute("data-cat") || "all";
+        dirFilter();
+      });
+    });
+
+    dirCountryChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        dirCountryChips.forEach(function (c) { c.classList.remove("is-active"); });
+        chip.classList.add("is-active");
+        dirCountry = chip.getAttribute("data-country") || "all";
+        dirFilter();
+      });
+    });
+
+    if (dirInput) {
+      dirInput.addEventListener("input", dirFilter);
+    }
+    if (dirForm) {
+      dirForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        dirFilter();
+      });
+    }
+
+    var dirParams = new URLSearchParams(window.location.search);
+    var dirQ = dirParams.get("q");
+    if (dirQ && dirInput) dirInput.value = dirQ;
+    var dirCatParam = dirParams.get("cat");
+    if (dirCatParam) {
+      dirCatChips.forEach(function (c) {
+        c.classList.toggle("is-active", c.getAttribute("data-cat") === dirCatParam);
+      });
+      dirCat = dirCatParam;
+    }
+    var dirCountryParam = dirParams.get("country");
+    if (dirCountryParam === "US" || dirCountryParam === "CA") {
+      dirCountryChips.forEach(function (c) {
+        c.classList.toggle("is-active", c.getAttribute("data-country") === dirCountryParam);
+      });
+      dirCountry = dirCountryParam;
+    }
+    dirFilter();
+  }
+
 })();

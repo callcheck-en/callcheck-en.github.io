@@ -111,7 +111,7 @@ def hours_short(n: dict) -> str:
     if wd == "24 hours" or wd.startswith("24 hours"):
         return "24 hours"
     if wd.startswith("Check official site"):
-        return "Hours: check official site"
+        return "Hours not published"
     return wd
 
 
@@ -747,6 +747,7 @@ def footer(data: dict, root: str) -> str:
       <p class="footer-logo">CallCheck <span>EN</span></p>
       <p class="footer-desc">Work out who really called, and what to check before you call back.<br>
       Every number and hour here was copied from the company's or agency's own website.</p>
+      <p class="footer-cross"><a href="https://callcheck.github.io/">Looking for Korean numbers? &rarr; CallCheck Korea</a></p>
     </div>
     <div class="footer-links">
       <div>
@@ -934,30 +935,27 @@ def build_index(data: dict) -> str:
         for no, t, d in check_steps
     )
 
-    cat_sections = ""
+    cat_cards = ""
     for c in data["categories"]:
-        items = balanced_numbers(data, [n for n in data["numbers"] if n["category"] == c["slug"]])
-        links = "".join(
-            f'<a class="mini-link" href="{root}/{path_for(n["slug"])}index.html">'
-            f'<span>{esc(n["name"])}</span><strong>{esc(local_number(n["number"]))}</strong></a>'
-            for n in items
-        )
-        cat_sections += f"""<section class="cat-block" id="cat-{c['slug']}">
-  <div class="cat-block-head">
-    <h2>{icon(c['icon'], 'ico')}{esc(c['name'])}</h2>
-    <p>{esc(c['description'])}</p>
-    <a class="text-link" href="{root}/category/{c['slug']}/index.html">All {len(items)} numbers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
-  </div>
-  <div class="mini-grid">{links}</div>
-</section>"""
+        items = [n for n in data["numbers"] if n["category"] == c["slug"]]
+        us = sum(1 for n in items if n["country"] == "US")
+        ca = len(items) - us
+        cat_cards += f"""<a class="cat-card" id="cat-{c['slug']}" href="{root}/category/{c['slug']}/index.html">
+  <span class="cat-card-top">{icon(c['icon'], 'ico')}<span class="cat-card-count">{len(items)} numbers</span></span>
+  <strong class="cat-card-name">{esc(c['name'])}</strong>
+  <span class="cat-card-desc">{esc(c['description'])}</span>
+  <span class="cat-card-meta">{us} US &middot; {ca} Canada</span>
+  <span class="cat-card-go">Browse the {len(items)} numbers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>
+</a>"""
+    cat_sections = f'<div class="cat-card-grid">{cat_cards}</div>'
 
     body = f"""<main>
 <section class="hero">
   <div class="wrap hero-inner">
-    <p class="eyebrow">Missed-call lookup · Official support lines</p>
+    <p class="eyebrow">Official numbers, verified · US &amp; Canada support lines</p>
     <h1>Who called you?<br><span class="hl">Find the official owner</span> in seconds.</h1>
     <p class="hero-sub">Search a number, a brand or a keyword. You get the company's published support line,<br class="hero-br">
-      the hours it is actually answered, and why that number tends to call.</p>
+      the hours it is actually answered, and why that number tends to call. Every line comes from the organisation's own site &mdash; and because caller ID can be faked, the safe move is to hang up and dial the published number yourself.</p>
     <form class="search-big" role="search" id="search-form" action="{root}/index.html" method="get">
       <label class="sr-only" for="q">Search a number or brand</label>
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -1075,8 +1073,8 @@ def build_index(data: dict) -> str:
 </main>"""
 
     title = "CallCheck — Who Called Me? Official US & Canada Numbers"
-    desc = (f"Look up a missed call across {len(data['numbers'])} official US and Canadian support lines. "
-            "See hours, why they call, and the scam patterns to watch.")
+    desc = (f"Official numbers, verified from each company's own site: {len(data['numbers'])} US and Canadian "
+            "support lines with hours, why they call, and the scam patterns to watch.")
     extra = f"""<script type="application/ld+json">{json.dumps({
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -1146,6 +1144,8 @@ def reach_human_block(n: dict, cat: dict, root: str, human_html: str) -> str:
     if wd.startswith("Check official site"):
         rows.append(("Hours", "This company does not publish call-centre hours for this number, so the queue "
                               "cannot be predicted with any confidence and the windows below are sector pattern only."))
+        if n.get("online_route"):
+            rows.append(("Alternative", n["online_route"]))
     timing = n.get("timing") or {}
     if timing.get("note"):
         rows.append(("This line", timing["note"]))
@@ -1189,8 +1189,13 @@ def hours_table(n: dict) -> str:
     for k, v in rows:
         cls = ' class="unknown"' if v.startswith("Check official site") else ""
         cells += f'<tr><th scope="row">{esc(k)}</th><td{cls}>{esc(v)}</td></tr>'
+    route = n.get("online_route")
+    route_html = ""
+    if route:
+        route_html = (f'<p class="hours-route"><b>Phone hours not published &mdash; official alternative:</b> {esc(route)}. '
+                      f'<a href="#online">See the official non-call links</a>.</p>')
     return f"""<table class="hours-table"><tbody>{cells}</tbody></table>
-<p class="hours-note">{esc(h['note'])}</p>"""
+<p class="hours-note">{esc(h['note'])}</p>{route_html}"""
 
 
 def build_number(data: dict, n: dict) -> str:
@@ -1418,6 +1423,7 @@ def build_number(data: dict, n: dict) -> str:
           <div><dt>Weekdays</dt><dd{wd_cls}>{esc(n['hours']['weekday'])}</dd></div>
           <div><dt>Saturday</dt><dd{sat_cls}>{esc(n['hours']['saturday'])}</dd></div>
           <div><dt>Sunday</dt><dd{sun_cls}>{esc(n['hours']['sunday'])}</dd></div>
+          {f'<div><dt>Alternative</dt><dd>{esc(n["online_route"])}</dd></div>' if n.get("online_route") else ''}
           <div><dt>Verified</dt><dd>{fmt_date(VERIFIED_ON)}</dd></div>
         </dl>
         <a class="btn btn-navy btn-block" href="tel:{esc(n['tel'])}">Call official number</a>
@@ -1446,29 +1452,51 @@ def build_number(data: dict, n: dict) -> str:
 def build_directory(data: dict) -> str:
     """Every support line on one page, grouped by category.
 
-    Its job is twofold: a reader can skim all numbers without opening 84 pages, and
-    every detail page is reachable from one internal link hub for crawlers.
+    Each organisation appears exactly once. The search box and the country and
+    category chips filter this same list in the browser (assets/app.js); without
+    JavaScript the search form falls back to the home-page lookup.
     """
     base = data["site"]["base_url"]
     root = "."
-    total = len(data["numbers"])
-    countries = len({n["country"] for n in data["numbers"]})
+    numbers = data["numbers"]
+    total = len(numbers)
+    countries = len({n["country"] for n in numbers})
+    cat_counts = {c["slug"]: sum(1 for n in numbers if n["category"] == c["slug"]) for c in data["categories"]}
+    country_counts = {code: sum(1 for n in numbers if n["country"] == code) for code in ("US", "CA")}
 
-    jump = "".join(
-        f'<a class="dir-jump-link" href="#dir-{c["slug"]}">{icon(c["icon"], "ico ico-sm")}'
-        f'<span class="dir-jump-name">{esc(c["name"])}</span>'
-        f'<b>{len([n for n in data["numbers"] if n["category"] == c["slug"]])}</b></a>'
-        for c in data["categories"]
+    country_chips = (
+        f'<div class="chips country-chips" role="group" aria-label="Country filter">'
+        f'<button class="chip dir-chip-country is-active" type="button" data-country="all">All '
+        f'<span class="chip-count">{total}</span></button>'
+        + "".join(
+            f'<button class="chip dir-chip-country" type="button" data-country="{code}">'
+            f'<span class="flag" aria-hidden="true">{COUNTRY_FLAG[code]}</span>{COUNTRY_LABEL[code]} '
+            f'<span class="chip-count">{country_counts[code]}</span></button>'
+            for code in ("US", "CA")
+        )
+        + "</div>"
+    )
+    cat_chips = (
+        '<div class="chips" role="group" aria-label="Category filter">'
+        '<button class="chip dir-chip-cat is-active" type="button" data-cat="all">All categories</button>'
+        + "".join(
+            f'<button class="chip dir-chip-cat" type="button" data-cat="{c["slug"]}">{esc(c["short"])} '
+            f'<span class="chip-count">{cat_counts[c["slug"]]}</span></button>'
+            for c in data["categories"]
+        )
+        + "</div>"
     )
 
     blocks = ""
     for c in data["categories"]:
-        items = balanced_numbers(data, [n for n in data["numbers"] if n["category"] == c["slug"]])
-        rows = "".join(dir_row(n, root) for n in items)
-        blocks += f"""<section class="dir-block" id="dir-{c['slug']}">
+        items = balanced_numbers(data, [n for n in numbers if n["category"] == c["slug"]])
+        us = sum(1 for n in items if n["country"] == "US")
+        ca = len(items) - us
+        rows = "".join(dir_row(n, root, c) for n in items)
+        blocks += f"""<section class="dir-block" id="dir-{c['slug']}" data-cat="{c['slug']}" data-count="{len(items)}">
   <div class="dir-block-head">
-    <h2>{icon(c['icon'], 'ico')}{esc(c['name'])}</h2>
-    <p>{esc(c['description'])}</p>
+    <h2>{icon(c['icon'], 'ico')}{esc(c['name'])}<span class="dir-count">{len(items)} numbers</span></h2>
+    <p>{esc(c['description'])}<span class="dir-split">{us} US &middot; {ca} Canada</span></p>
     <a class="text-link" href="{root}/category/{c['slug']}/index.html">Category page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></a>
   </div>
   <p class="dir-row dir-row-head" aria-hidden="true"><span>Company or agency</span><span>Number</span><span>Hours</span></p>
@@ -1481,7 +1509,7 @@ def build_directory(data: dict) -> str:
     <nav class="crumb" aria-label="Breadcrumb"><a href="{root}/index.html">CallCheck</a><span>/</span><span>All numbers</span></nav>
     <p class="kicker">Directory</p>
     <h1>Every support number in one place — {total} official lines</h1>
-    <p class="page-sub">The published support numbers we check across {len(data['categories'])} categories in the United States and Canada, with the hours each one is answered. Open a name for the reasons that line calls, the way to reach a person and the scam warnings.</p>
+    <p class="page-sub">Each line was copied from the company's or agency's own contact page, not from user reports. A matching caller ID still does not prove who called — caller ID can be spoofed — so hang up and dial the published number yourself. Open a name for the reasons that line calls, the way to reach a person and the scam warnings.</p>
     <ul class="dir-facts">
       <li><strong>{total}</strong><span>official numbers</span></li>
       <li><strong>{len(data['categories'])}</strong><span>categories</span></li>
@@ -1492,13 +1520,21 @@ def build_directory(data: dict) -> str:
 </section>
 <section class="section">
   <div class="wrap">
-    <form class="search-mid" role="search" action="{root}/index.html" method="get">
+    <form class="search-mid" role="search" id="dir-search-form" action="{root}/index.html" method="get">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-      <input type="search" name="q" placeholder="Search a number or a brand" aria-label="Search a number or brand">
-      <button type="submit">Search</button>
+      <input type="search" name="q" id="dir-q" placeholder="Filter by number, brand or category" aria-label="Filter by number, brand or category" autocomplete="off">
+      <button type="submit">Filter</button>
     </form>
-    <div class="dir-jump" role="group" aria-label="Jump to a category">{jump}</div>
+    {country_chips}
+    {cat_chips}
+    <p class="result-line" id="dir-result-line" aria-live="polite">Showing all <b>{total}</b> numbers</p>
+    <div class="empty" id="dir-empty" hidden>
+      <p class="empty-lead">No number in this directory matches. Try fewer digits, or the brand name instead of the number.</p>
+      <p><a class="btn btn-ghost" href="{root}/index.html#numbers">Search every number</a></p>
+    </div>
+    <div id="dir-listing">
     {blocks}
+    </div>
   </div>
 </section>
 <section class="section section-alt">
@@ -1530,7 +1566,7 @@ def build_directory(data: dict) -> str:
             {"@type": "ListItem", "position": i,
              "name": f"{n['name']} {n['number']}",
              "url": url_for(base, n["slug"])}
-            for i, n in enumerate(data["numbers"], 1)
+            for i, n in enumerate(numbers, 1)
         ],
     }
     crumb_ld = {
@@ -1545,17 +1581,28 @@ def build_directory(data: dict) -> str:
              f'<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>')
 
     title = f"All {total} official support numbers & hours | CallCheck"
-    desc = (f"Every support number CallCheck checks in the US and Canada — {total} lines across "
+    desc = (f"Every official support number CallCheck verifies in the US and Canada — {total} lines across "
             f"{len(data['categories'])} categories, with the published number and the hours each is answered.")
     return page(title, desc, root, body, data, f"{base}/directory.html", extra, "page-doc page-directory")
 
 
-def dir_row(n: dict, root: str) -> str:
-    return (f'<li class="dir-row">'
+def dir_row(n: dict, root: str, cat: dict) -> str:
+    nat = national_digits(n["number"])
+    alts = n.get("alt_numbers") or []
+    alt_search = " ".join([str(a["number"]) for a in alts] + [national_digits(a["number"]) for a in alts])
+    search = " ".join([
+        n["name"], n["number"], n["digits"], nat, cat["name"], n["country_label"],
+        n["tagline"], n["badge"], " ".join(n.get("keywords", [])), alt_search,
+    ])
+    route = n.get("online_route")
+    hours = f'<span class="dir-hours">{esc(hours_short(n))}'
+    if route:
+        hours += f'<span class="dir-alt">&rarr; {esc(route)}</span>'
+    hours += "</span>"
+    return (f'<li class="dir-row" data-cat="{n["category"]}" data-country="{n["country"]}" data-digits="{nat}" data-search="{esc(search)}">'
             f'<a class="dir-name" href="{root}/{path_for(n["slug"])}index.html">{esc(n["name"])}</a>'
             f'<a class="dir-phone" href="tel:{esc(n["tel"])}">{esc(n["number"])}</a>'
-            f'<span class="dir-hours">{esc(hours_short(n))}</span>'
-            f'</li>')
+            f'{hours}</li>')
 
 
 def build_about(data: dict) -> str:
@@ -1565,14 +1612,14 @@ def build_about(data: dict) -> str:
   <div class="wrap narrow">
     <nav class="crumb" aria-label="Breadcrumb"><a href="./index.html">CallCheck</a><span>/</span><span>About</span></nav>
     <h1>About CallCheck</h1>
-    <p class="page-sub">A lookup site for missed calls that shows the published support number and the procedures the company itself describes, not an advertorial for a call-back service.</p>
+    <p class="page-sub">An official-number directory for missed calls: the published support number, verified against the company's own page, and the procedures the company itself describes &mdash; not an advertorial for a call-back service.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap narrow prose">
     <h2>What this site does</h2>
     <p>CallCheck lists support numbers that people in the United States and Canada see on a missed call. Each entry gives the company's published number, the hours it is answered, the three most common reasons that line calls, how the phone menu works where the company documents it, the non-call alternatives, and the impersonation patterns that use the same brand.</p>
-    <p>The point is to answer one question quickly and honestly: when a number you do not recognise shows up, is it really the company it claims to be, and should you call it back?</p>
+    <p>The point is to answer one question quickly and honestly: when a number you do not recognise shows up, is it really the company it claims to be, and should you call it back? The advice from the FTC and the IRS for an unexpected call is the same: hang up, and call the number you find on the organisation's own website yourself. Caller ID can match an official number and still be spoofed, so a match is a reason to verify, never a reason to trust the caller.</p>
     <h2>How numbers are checked</h2>
     <p>Every number on this site is copied from the company's or agency's own contact page, help centre or published terms. Where a number appears in several places, we use the page that is most specific to the customer (a contact page rather than a press release). Search-result snippets, forums and number-directory sites are never the basis for a listing.</p>
     <p>Hours are copied exactly as the company publishes them, including the time zone. If a company prints a number but not its hours, the listing says <strong>Check official site</strong> rather than guessing. The same rule applies to phone menus: a menu sequence is only shown when the company documents it. Otherwise the page says that the company does not publish one and explains what the menu asks for.</p>

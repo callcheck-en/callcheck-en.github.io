@@ -488,6 +488,7 @@
     "sunday": "Check official site",
     "note": "TELUS publishes the number but not the call-centre hours. Its self-serve assistant, TELUS Assist, is available 24/7 for billing and plan changes, and *611 works from a TELUS phone."
    },
+   "online_route": "TELUS Assist self-serve assistant, 24/7",
    "reasons": [
     {
      "title": "A billing or plan question",
@@ -1879,6 +1880,7 @@
     "sunday": "Check official site",
     "note": "Amazon's help page prints the number but not the hours. The Help Center shows current phone and chat availability, and most issues can be handled there without a call."
    },
+   "online_route": "Help Center shows phone and chat availability",
    "reasons": [
     {
      "title": "A delivery is late or marked delivered",
@@ -1970,6 +1972,7 @@
     "sunday": "Check official site",
     "note": "Apple does not print phone hours on its contact page. The support site shows current availability and can book a callback instead of waiting on hold."
    },
+   "online_route": "Support site shows availability, books a callback",
    "reasons": [
     {
      "title": "An Apple Account or sign-in problem",
@@ -2454,6 +2457,7 @@
     "sunday": "Check official site",
     "note": "FedEx states that its voice assistant is available 24/7 and does not publish live-agent hours for the main U.S. line. Technical support runs Monday to Friday, 8:00 a.m. to 10:00 p.m. ET and Saturday, 10:00 a.m. to 4:00 p.m. ET."
    },
+   "online_route": "Voice assistant 24/7; callback available",
    "reasons": [
     {
      "title": "A delivery exception",
@@ -2550,6 +2554,7 @@
     "sunday": "Check official site",
     "note": "Amazon's help pages print the number but not the hours. Current phone and chat availability is shown in the Help Center, and a callback can be requested for a specific order."
    },
+   "online_route": "Help Center shows phone and chat availability",
    "reasons": [
     {
      "title": "A missing or late package",
@@ -2641,6 +2646,7 @@
     "sunday": "Check official site",
     "note": "Apple does not print phone hours on its contact page. The support site shows current availability, and a scheduled callback avoids hold time."
    },
+   "online_route": "Support site shows availability, books a callback",
    "reasons": [
     {
      "title": "A locked Apple Account",
@@ -2929,6 +2935,7 @@
     "sunday": "Check official site (fraud option: 9:00 a.m.–6:00 p.m. ET)",
     "note": "Chase's customer service page lists the number without hours. The fraud line, reached by choosing the fraud option, publishes Monday to Friday 8:00 a.m. to midnight ET and weekends 9:00 a.m. to 6:00 p.m. ET."
    },
+   "online_route": "Fraud option: Mon–Fri 8 a.m.–midnight ET",
    "reasons": [
     {
      "title": "A card transaction needs confirmation",
@@ -3419,6 +3426,7 @@
     "sunday": "Check official site",
     "note": "Capital One's help page prints the number but not representative hours. Eno, the automated assistant in the app and by text, is available 24/7 for common account questions."
    },
+   "online_route": "Eno assistant in the app and by text, 24/7",
    "reasons": [
     {
      "title": "A card transaction needs review",
@@ -4011,6 +4019,7 @@
     "sunday": "Check official site",
     "note": "Xfinity's contact page does not print call-centre hours. The Xfinity app lists 24/7 support for account, outage and troubleshooting tasks, and can arrange a callback."
    },
+   "online_route": "Xfinity app support 24/7; callback available",
    "reasons": [
     {
      "title": "A billing change or an overdue balance",
@@ -4400,6 +4409,7 @@
     "sunday": "Check official site",
     "note": "Southwest publishes the number without hours. Its help pages emphasise online booking and changes, and a representative answered early morning in independent tests."
    },
+   "online_route": "Online booking and changes",
    "reasons": [
     {
      "title": "A schedule change or cancellation",
@@ -4789,6 +4799,7 @@
     "sunday": "Check official site",
     "note": "Walmart's corporate contact page prints the number but no hours. The Walmart.com Help Center shows current chat and phone availability for online and delivery orders."
    },
+   "online_route": "Help Center shows chat and phone availability",
    "reasons": [
     {
      "title": "An online order is delayed",
@@ -4880,6 +4891,7 @@
     "sunday": "Check official site",
     "note": "Target's corporate page prints the number without hours. The Contact Us page shows whether agents are available and offers chat and a callback when they are not."
    },
+   "online_route": "Contact Us page shows chat and callback options",
    "reasons": [
     {
      "title": "An online order is late or incomplete",
@@ -6016,6 +6028,7 @@
     "sunday": "Check official site",
     "note": "Metro's contact page lists the phone number and *611 but not the hours. Payments can be made at any time by dialling *99 or in the Metro app."
    },
+   "online_route": "Pay anytime by dialling *99 or in the Metro app",
    "reasons": [
     {
      "title": "A payment is due or service stopped",
@@ -6401,6 +6414,7 @@
     "sunday": "Check official site",
     "note": "Canadian Tire's contact page lists the numbers without hours. Store questions are often resolved faster at the store, and the online order line keeps its own schedule."
    },
+   "online_route": "In store often faster; online order line separate",
    "reasons": [
     {
      "title": "A complaint about a store",
@@ -6772,6 +6786,7 @@
     "sunday": "Check official site",
     "note": "Instacart does not publish phone hours. In-app chat is described as available around the clock, and the phone number is listed for order problems that need a call."
    },
+   "online_route": "In-app chat available around the clock",
    "reasons": [
     {
      "title": "A missing or damaged item",
@@ -6859,6 +6874,7 @@
     "sunday": "Check official site",
     "note": "Lowe's corporate contact page lists the number without hours. Its help centre states that repair, warranty and protection-plan calls keep longer hours than general customer care, so check the help page for the department you need."
    },
+   "online_route": "Repair and warranty lines keep longer hours",
    "reasons": [
     {
      "title": "An appliance delivery or install",
@@ -7033,6 +7049,7 @@
     "sunday": "Check official site",
     "note": "Home Depot's Customer Service Center does not print phone hours; it lists text to 38698 and chat as the always-on routes. Online and mail-order returns go to 1-800-430-3376."
    },
+   "online_route": "Text 38698 and chat listed as always-on",
    "reasons": [
     {
      "title": "An appliance delivery or installation",
@@ -8720,6 +8737,7 @@
     "sunday": "Check official site",
     "note": "USAGov does not print call-centre hours on its about page. The site lists 1-844-USAGOV1 (1-844-872-4681) as the contact number and offers chat and email through usa.gov."
    },
+   "online_route": "Chat and email through usa.gov",
    "reasons": [
     {
      "title": "Finding the right federal agency",
@@ -9129,6 +9147,7 @@
     "sunday": "Check official site",
     "note": "EEOC offices are open Monday to Friday, 8:00 a.m. to 4:30 p.m. local time; phone hours are not listed separately. TTY is 1-800-669-6820 and ASL video phone is 1-844-234-5122."
    },
+   "online_route": "Offices Mon–Fri 8 a.m.–4:30 p.m. local time",
    "reasons": [
     {
      "title": "Filing a discrimination charge",
@@ -9348,6 +9367,7 @@
     "sunday": "Check official site",
     "note": "Con Edison does not print call-centre hours on its contact page. It warns that waits are longer all day Monday and on weekdays 4:00–7:00 p.m. Emergencies are handled at any hour. Steam emergencies go to 1-800-914-9112."
    },
+   "online_route": "Emergencies handled at any hour",
    "reasons": [
     {
      "title": "Start, move or stop service",
@@ -9563,6 +9583,7 @@
     "sunday": "Check official site",
     "note": "SCE does not print customer service hours on its support page. Outages are reported 24 hours a day at 1-800-611-1911; business accounts use 1-800-990-7788."
    },
+   "online_route": "Outages reported 24/7 at 1-800-611-1911",
    "reasons": [
     {
      "title": "Bill or payment question",
@@ -9672,6 +9693,7 @@
     "sunday": "Check official site",
     "note": "Duke Energy does not print this line's hours on its contact page; a Duke Energy news release lists weekday specialist hours for the Carolinas as 7:00 a.m. to 9:00 p.m. Eastern. Live chat in MyAccount runs Monday to Friday, 8:00 a.m. to 5:00 p.m. ET. Duke Energy Progress customers use 1-800-452-2777."
    },
+   "online_route": "MyAccount live chat Mon–Fri 8 a.m.–5 p.m. ET",
    "reasons": [
     {
      "title": "Bill and payment plan help",
@@ -10326,6 +10348,7 @@
     "sunday": "Check official site",
     "note": "Fifth Third's pages show different hours for this line: a contact card lists weekdays 8:00 a.m. to 8:00 p.m. and Saturday 8:00 a.m. to 5:00 p.m. Eastern, while an FAQ lists weekdays 8:00 a.m. to 6:00 p.m. and Saturday 10:00 a.m. to 4:00 p.m. Eastern. Confirm on 53.com."
    },
+   "online_route": "Official pages disagree — confirm on 53.com",
    "reasons": [
     {
      "title": "Card or account problem",
@@ -10430,6 +10453,7 @@
     "sunday": "Check official site",
     "note": "Regions' phone page lists the numbers without hours. Regions' official social account has posted customer service hours of Monday to Friday 6:00 a.m. to 7:00 p.m. and Saturday 8:00 a.m. to 2:00 p.m. Central; confirm before calling."
    },
+   "online_route": "Hours from official social post — confirm first",
    "reasons": [
     {
      "title": "Card fraud or unauthorized charge",
@@ -11190,6 +11214,7 @@
     "sunday": "Check official site",
     "note": "Google Fi prints the number but not phone hours. The Fi app and support.google.com/fi offer chat and email, and warranty claims for phones bought from the Google Store go to 855-836-3987."
    },
+   "online_route": "Fi app and support.google.com/fi: chat, email",
    "reasons": [
     {
      "title": "Plan or billing question",
@@ -11722,6 +11747,7 @@
     "sunday": "Check official site",
     "note": "Optimum does not print hours for 1-866-200-7273 on its site. Its contact page lists local support numbers, billing and account hours of Sunday to Saturday 8:00 a.m. to 8:00 p.m. for some Long Island areas, and 24/7 technical support."
    },
+   "online_route": "24/7 technical support listed",
    "reasons": [
     {
      "title": "Internet or TV outage",
@@ -12034,6 +12060,7 @@
     "sunday": "Check official site",
     "note": "Google does not print phone hours for Google Store support. Google says a support agent contacts you soon after you request a callback, and the Help Center offers chat and email."
    },
+   "online_route": "Request a callback; chat and email available",
    "reasons": [
     {
      "title": "Order or delivery problem",
@@ -12350,6 +12377,7 @@
     "sunday": "Check official site",
     "note": "Airbnb does not print phone hours; its Help Center offers chat and messaging around the clock. If you receive a suspicious call claiming to be Airbnb, hang up and call 1-844-234-2500."
    },
+   "online_route": "Help Center chat around the clock",
    "reasons": [
     {
      "title": "Suspicious call or message",
@@ -12968,6 +12996,7 @@
     "sunday": "Check official site",
     "note": "Hilton does not print phone hours on the Help Center pages that list 1-800-446-6677. The Help Center offers Chat Now and Request a Call options. The international free number is +800 4445 8667 (not available from the U.S. or Canada)."
    },
+   "online_route": "Help Center offers Chat Now and Request a Call",
    "reasons": [
     {
      "title": "Reservations and changes",
@@ -13078,6 +13107,7 @@
     "sunday": "Check official site",
     "note": "Hertz does not print phone hours on its customer support page. During an active rental, roadside help is 800-654-5060; international callers use 800-654-3001."
    },
+   "online_route": "Roadside during a rental: 800-654-5060",
    "reasons": [
     {
      "title": "Reservation or change",
@@ -13187,6 +13217,7 @@
     "sunday": "Check official site",
     "note": "Enterprise does not print phone hours on its contact page. Chat is listed Monday to Friday 8:00 a.m. to 5:00 p.m. Central, closed weekends and holidays. Roadside assistance is 800-307-6666."
    },
+   "online_route": "Chat Mon–Fri 8–5 CT; roadside 800-307-6666",
    "reasons": [
     {
      "title": "Roadside or rental problem",
@@ -13517,6 +13548,7 @@
     "sunday": "Check official site",
     "note": "Ford's contact page lists 1-800-392-3673 without hours. Ford Credit uses 1-800-727-7000 and roadside assistance uses 1-800-241-3673."
    },
+   "online_route": "Ford Credit 1-800-727-7000; roadside 1-800-241-3673",
    "reasons": [
     {
      "title": "Recall or warranty question",
@@ -13626,6 +13658,7 @@
     "sunday": "Check official site",
     "note": "Tesla does not print phone hours in its roadside policy. Tesla says most service, roadside and energy requests can be made in the Tesla app, which routes the request to the right team."
    },
+   "online_route": "Most requests can be made in the Tesla app",
    "reasons": [
     {
      "title": "Stranded or roadside event",
@@ -14067,6 +14100,7 @@
     "sunday": "Check official site",
     "note": "UnitedHealthcare does not print hours for 1-866-801-4409. Members with Medicare Advantage or prescription drug plans, and Medicaid members, must call the number on their member ID card. The app and member site answer common questions 24/7."
    },
+   "online_route": "App and member site answer questions 24/7",
    "reasons": [
     {
      "title": "Benefits and coverage questions",
