@@ -37,6 +37,8 @@ GA_SNIPPET = (
 )
 
 COUNTRY_LABEL = {"US": "United States", "CA": "Canada"}
+COUNTRY_IN = {"US": "the United States", "CA": "Canada"}
+COUNTRY_ADJ = {"US": "US", "CA": "Canadian"}
 COUNTRY_FLAG = {"US": "🇺🇸", "CA": "🇨🇦"}
 
 # ---------------------------------------------------------------- utilities
@@ -140,6 +142,7 @@ SEO_NAME_OVERRIDES = {
     "IRCC Client Support Centre": "IRCC",
     "Navy Federal Credit Union": "Navy Federal",
     "Toyota Motor Sales, U.S.A.": "Toyota",
+    "Amazon (United States)": "Amazon US",
 }
 
 # Meta title and description for each guide. The long on-page title stays in the
@@ -211,6 +214,270 @@ GUIDE_SEO = {
         "and the three signals a display can never fake."),
 }
 
+# ---------------------------------------------------------------- key-page SEO (US search intent)
+
+# The biggest US lines are searched less as "what is this number" than as
+# "<brand> customer service number", "how do I talk to a live person at <brand>"
+# and "is this call a scam". These hand-written titles, descriptions, one live-person
+# FAQ and the section heading answer that intent using only facts already in the
+# entry (hours, menu notes, timing tips, scam warnings). Numbers and hours are never
+# changed here. Budgets: title <= 60 characters, description <= 160, escaped.
+KEY_PAGE_SEO = {
+    "irs-1-800-829-1040": {
+        "title": "IRS Customer Service 1-800-829-1040: Talk to a Person",
+        "desc": "IRS customer service 1-800-829-1040: talk to a live person Mon–Fri 7am–7pm local time. "
+                "Wait times, identity-check tips and IRS phone scam red flags.",
+        "h2": "Talk to a live person at the IRS",
+        "faq": {
+            "q": "How do I talk to a real person at the IRS?",
+            "a": "Call 1-800-829-1040 Monday to Friday, 7:00 a.m. to 7:00 p.m. local time. The IRS publishes "
+                 "no menu shortcut, and every caller completes an identity check, so have your prior-year "
+                 "return, the return you are calling about and any notice in front of you before you dial. "
+                 "Wednesday to Friday, later in the morning, is the shortest queue.",
+        },
+    },
+    "ssa-1-800-772-1213": {
+        "title": "SSA Customer Service 1-800-772-1213: Talk to a Person",
+        "desc": "Social Security customer service 1-800-772-1213: talk to a live person Mon–Fri 8am–7pm local. "
+                "Benefits, cards, disability claims and SSA scam checks.",
+        "h2": "Talk to a live person at Social Security",
+        "faq": {
+            "q": "How do I talk to a real person at Social Security?",
+            "a": "Call 1-800-772-1213 Monday to Friday, 8:00 a.m. to 7:00 p.m. local time. Automated services "
+                 "answer most requests before an agent is offered, so have your Social Security number and "
+                 "date of birth ready for verification and stay on the line for a representative. Waits are "
+                 "usually shorter in the morning and later in the week.",
+        },
+    },
+    "medicare-1-800-633-4227": {
+        "title": "Medicare Customer Service 1-800-633-4227: Live Person, 24/7",
+        "desc": "Medicare customer service 1-800-633-4227: talk to a live person 24/7. Enrolment, claims, "
+                "coverage, live chat hours and the Medicare scam calls to hang up on.",
+        "h2": "Talk to a live person at Medicare",
+        "faq": {
+            "q": "How do I talk to a real person at Medicare?",
+            "a": "Call 1-800-633-4227 any hour, any day except some federal holidays, and say “Agent” when "
+                 "the recording asks what you need; that request also gets you an interpreter. The recording "
+                 "asks for your Medicare number only after you choose a topic, so keep the card handy. Live "
+                 "chat at medicare.gov/talk-to-someone has the same hours.",
+        },
+    },
+    "usps-1-800-275-8777": {
+        "title": "USPS Customer Service 1-800-275-8777: Talk to a Person",
+        "desc": "USPS customer service 1-800-275-8777: talk to a live person Mon–Fri 8am–8:30pm ET. Tracking, "
+                "missing packages, redelivery, hours and fake USPS text scams.",
+        "h2": "Talk to a live person at USPS",
+        "faq": {
+            "q": "How do I talk to a real person at USPS?",
+            "a": "Call 1-800-275-8777 Monday to Friday, 8:00 a.m. to 8:30 p.m. ET, or Saturday, 8:00 a.m. to "
+                 "6:00 p.m. ET. USPS publishes no keypad shortcut: say or key your tracking number at the "
+                 "first prompt, then ask for an agent if the recording has not answered your question. Your "
+                 "local post office handles redelivery and hold mail faster than the national line.",
+        },
+    },
+    "ups-1-800-742-5877": {
+        "title": "UPS Customer Service 1-800-742-5877: Talk to a Person",
+        "desc": "UPS customer service 1-800-742-5877: talk to a live person Mon–Fri 7am–11pm ET. Tracking, "
+                "delivery changes, claims, hours and fake UPS customs-fee texts.",
+        "h2": "Talk to a live person at UPS",
+        "faq": {
+            "q": "How do I reach a real person at UPS?",
+            "a": "Call 1-800-742-5877 Monday to Friday, 7:00 a.m. to 11:00 p.m. ET, or Saturday, 8:00 a.m. to "
+                 "8:00 p.m. ET. Enter the tracking number first and then say “representative”: the system "
+                 "offers an agent once the parcel is identified, and asking before the tracking number sends "
+                 "you back through the menu.",
+        },
+    },
+    "fedex-1-800-463-3339": {
+        "title": "FedEx Customer Service 1-800-463-3339: Talk to a Person",
+        "desc": "FedEx customer service 1-800-463-3339: reach a live person through its voice assistant. "
+                "Tracking, exceptions, claims, hours and fake FedEx customs texts.",
+        "h2": "Talk to a live person at FedEx",
+        "faq": {
+            "q": "Can I talk to FedEx without waiting on hold?",
+            "a": "The FedEx voice assistant answers 24/7 and can arrange a callback instead of holding, after "
+                 "you give the tracking number. For an address change or a hold, FedEx Delivery Manager "
+                 "handles it online without a call.",
+        },
+    },
+    "chase-1-800-935-9935": {
+        "title": "Chase Customer Service 1-800-935-9935: Talk to a Person",
+        "desc": "Chase customer service 1-800-935-9935: talk to a live person, or press option 8 for fraud. "
+                "Card blocking, the credit-card line and Chase fraud text scams.",
+        "h2": "Talk to a live person at Chase",
+        "faq": {
+            "q": "How do I talk to a real person at Chase?",
+            "a": "Call 1-800-935-9935 and have your card or account number ready: the automated menu asks for "
+                 "it and then offers account information or an agent. Chase does not publish general "
+                 "call-centre hours, but the fraud option (option 8) runs Monday to Friday, 8:00 a.m. to "
+                 "midnight ET and weekends, 9:00 a.m. to 6:00 p.m. ET.",
+        },
+    },
+    "bank-of-america-1-800-432-1000": {
+        "title": "Bank of America Customer Service 1-800-432-1000: Live Person",
+        "desc": "Bank of America customer service 1-800-432-1000: talk to a live person Mon–Fri 8am–11pm ET. "
+                "Lost debit cards, fraud, hours and BofA text scam checks.",
+        "h2": "Talk to a live person at Bank of America",
+        "faq": {
+            "q": "How do I talk to a real person at Bank of America?",
+            "a": "Call 1-800-432-1000 during the published hours: Monday to Friday, 8:00 a.m. to 11:00 p.m. "
+                 "ET, and weekends, 8:00 a.m. to 8:00 p.m. ET. The menu asks for your card or account number "
+                 "before routing, and the agent runs an identity check before discussing the account. After "
+                 "8 p.m. Eastern is usually shorter than lunchtime.",
+        },
+    },
+    "wells-fargo-1-800-869-3557": {
+        "title": "Wells Fargo Customer Service 1-800-869-3557: Live Person",
+        "desc": "Wells Fargo customer service 1-800-869-3557: talk to a live person 24/7. Account and debit "
+                "card help, fraud reports, wait tips and Wells Fargo scam checks.",
+        "h2": "Talk to a live person at Wells Fargo",
+        "faq": {
+            "q": "How do I talk to a real person at Wells Fargo?",
+            "a": "Call 1-800-869-3557 any time, 24 hours a day. Enter your card or account number at the "
+                 "prompt: balance and recent activity are then offered before a person, so say you need an "
+                 "agent. Call between 9 a.m. and 4 p.m. in your time zone for anything that needs an agent's "
+                 "decision.",
+        },
+    },
+    "citibank-1-800-374-9700": {
+        "title": "Citi Customer Service 1-800-374-9700: Live Person, 24/7",
+        "desc": "Citi customer service 1-800-374-9700: talk to a live person 24/7. Account and card help, the "
+                "lost-card number, fraud reports and Citi text scam checks.",
+        "h2": "Talk to a live person at Citi",
+        "faq": {
+            "q": "How do I talk to a real person at Citi?",
+            "a": "Call 1-800-374-9700, which Citi lists as open 24 hours a day, and have your card or account "
+                 "number ready: the menu asks for it and then offers account information or a representative. "
+                 "Citi does not publish key shortcuts.",
+        },
+    },
+    "capital-one-1-800-227-4825": {
+        "title": "Capital One Customer Service 1-800-227-4825: Live Person",
+        "desc": "Capital One customer service 1-800-227-4825: talk to a live person for card accounts. What "
+                "to have ready, Eno chat, fraud alerts and Capital One scam checks.",
+        "h2": "Talk to a live person at Capital One",
+        "faq": {
+            "q": "How do I talk to a real person at Capital One?",
+            "a": "Call 1-800-227-4825 and have your card number and the last four digits of your Social "
+                 "Security number or your security phrase ready; the menu asks for both before offering an "
+                 "agent. Capital One publishes no key shortcuts, and Eno chat in the app handles card lock, "
+                 "balance and simple disputes without a call.",
+        },
+    },
+    "american-express-1-800-528-4800": {
+        "title": "Amex Customer Service 1-800-528-4800: Live Person, 24/7",
+        "desc": "Amex customer service 1-800-528-4800: talk to a live person 24/7. Card, billing, rewards and "
+                "fraud help, what to have ready and Amex phone scam checks.",
+        "h2": "Talk to a live person at American Express",
+        "faq": {
+            "q": "How do I talk to a real person at American Express?",
+            "a": "Call 1-800-528-4800 any time, 24 hours a day. The menu asks for your card number and the "
+                 "four-digit security code before connecting a representative, so have the card in hand. For a "
+                 "card used while abroad, dial the number printed on the card.",
+        },
+    },
+    "amazon-us-1-888-280-4331": {
+        "title": "Amazon Customer Service 1-888-280-4331: Talk to a Person",
+        "desc": "Amazon customer service 1-888-280-4331: talk to a live person or request a callback. Orders, "
+                "returns, refunds, hours and fake Amazon order scam checks.",
+        "h2": "Talk to a live person at Amazon",
+        "faq": {
+            "q": "How do I talk to a real person at Amazon?",
+            "a": "Amazon does not publish hours for 1-888-280-4331 and steers callers to its Help Center: pick "
+                 "the order in Your Orders, choose Get help, and request a callback or chat. A callback tied "
+                 "to the order is usually faster than a general call. If you do call, have the order number "
+                 "ready.",
+        },
+    },
+    "apple-support-us-1-800-275-2273": {
+        "title": "Apple Support 1-800-275-2273: Talk to a Live Person",
+        "desc": "Apple Support 1-800-275-2273: talk to a live person for iPhone, Mac and Apple Account. Hours, "
+                "callback and chat options, and Apple support scam checks.",
+        "h2": "Talk to a live person at Apple Support",
+        "faq": {
+            "q": "How do I talk to a real person at Apple Support?",
+            "a": "Apple does not publish phone hours or a keypad shortcut. Start at support.apple.com, choose "
+                 "your product and issue, and the site then offers chat, a callback or the phone number. Have "
+                 "the serial number ready, because it decides which team you need, and a scheduled callback "
+                 "avoids hold time.",
+        },
+    },
+    "walmart-1-800-925-6278": {
+        "title": "Walmart Customer Service 1-800-925-6278: Talk to a Person",
+        "desc": "Walmart customer service 1-800-925-6278: talk to a live person for online orders. Returns, "
+                "refunds, delivery, hours and fake Walmart refund scam checks.",
+        "h2": "Talk to a live person at Walmart",
+        "faq": {
+            "q": "How do I talk to a real person at Walmart?",
+            "a": "Walmart does not publish hours for 1-800-925-6278. Its help flow asks you to choose online "
+                 "order, delivery or store experience first, then offers chat or the phone number, so open "
+                 "your order in your Walmart account and use the help flow. Have the order number ready if "
+                 "you call.",
+        },
+    },
+    "att-1-800-331-0500": {
+        "title": "AT&T Customer Service 1-800-331-0500: Talk to a Person",
+        "desc": "AT&T customer service 1-800-331-0500: talk to a live person Mon–Fri 7am–9pm CT, or dial 611. "
+                "Billing, account, passcode tips and AT&T unpaid-bill scams.",
+        "h2": "Talk to a live person at AT&T",
+        "faq": {
+            "q": "How do I talk to a real person at AT&T?",
+            "a": "Call 1-800-331-0500 Monday to Friday, 7:00 a.m. to 9:00 p.m. Central Time, or dial 611 from "
+                 "an AT&T phone to skip the toll-free menu. The menu asks for your wireless number and "
+                 "account passcode before an agent can make changes, so have both ready.",
+        },
+    },
+    "verizon-1-800-922-0204": {
+        "title": "Verizon Customer Service 1-800-922-0204: Talk to a Person",
+        "desc": "Verizon customer service 1-800-922-0204: talk to a live person Mon–Sat 8am–7pm, or 24/7 chat. "
+                "Billing, account PIN tips and Verizon refund scams.",
+        "h2": "Talk to a live person at Verizon",
+        "faq": {
+            "q": "How do I talk to a real person at Verizon?",
+            "a": "Call 1-800-922-0204 Monday to Saturday, 8:00 a.m. to 7:00 p.m., or Sunday, 8:00 a.m. to "
+                 "5:00 p.m., with chat open 24/7. The menu asks for your Verizon number and account PIN before "
+                 "routing, and a callback can be requested instead of holding.",
+        },
+    },
+    "t-mobile-1-800-937-8997": {
+        "title": "T-Mobile Customer Service 1-800-937-8997: Talk to a Person",
+        "desc": "T-Mobile customer service 1-800-937-8997: talk to a live person daily 4am–9pm PT, or dial 611. "
+                "Billing, plans, account PIN tips and T-Mobile text scams.",
+        "h2": "Talk to a live person at T-Mobile",
+        "faq": {
+            "q": "How do I talk to a real person at T-Mobile?",
+            "a": "Call 1-800-937-8997 daily from 4:00 a.m. to 9:00 p.m. Pacific Time, or dial 611 from a "
+                 "T-Mobile phone. Have your T-Mobile number and account PIN ready; calling from a phone that "
+                 "is not on the account adds a verification step. Before 7 a.m. Pacific is the least crowded.",
+        },
+    },
+    "xfinity-1-800-934-6489": {
+        "title": "Xfinity Customer Service 1-800-934-6489: Talk to a Person",
+        "desc": "Xfinity customer service 1-800-934-6489: reach a live person for internet, TV and voice. "
+                "Account routing, 24/7 app support and Xfinity refund scam checks.",
+        "h2": "Talk to a live person at Xfinity",
+        "faq": {
+            "q": "How do I talk to a real person at Xfinity?",
+            "a": "Xfinity does not publish call-centre hours or menu shortcuts. The menu asks for the account "
+                 "phone number or service address first, then separates internet, TV, voice and billing, so "
+                 "have one of those ready. The Xfinity app can start a callback from the same account.",
+        },
+    },
+    "geico-1-800-841-3000": {
+        "title": "GEICO Customer Service 1-800-841-3000: Live Person, 24/7",
+        "desc": "GEICO customer service 1-800-841-3000: talk to a live person 24/7 for claims. Report an "
+                "accident, what to have ready, hours and GEICO fake-policy scams.",
+        "h2": "Talk to a live person at GEICO",
+        "faq": {
+            "q": "How do I talk to a real person at GEICO?",
+            "a": "Call 1-800-841-3000, the claims line, which GEICO lists as answered 24 hours a day. Have the "
+                 "claim number and policy number ready, because the menu asks for them before routing to the "
+                 "claims team. Calling the same evening rather than the next morning usually means a shorter "
+                 "queue.",
+        },
+    },
+}
+
 # Shared social card. 1200x630 PNG at assets/og-callcheck-en.png.
 OG_IMAGE_PATH = "/assets/og-callcheck-en.png"
 OG_IMAGE_ALT = "CallCheck — Who called you? Official US and Canada support numbers"
@@ -269,6 +536,9 @@ def fit_tagline(tag: str, limit: int) -> str:
 
 
 def number_seo_title(n: dict) -> str:
+    key = KEY_PAGE_SEO.get(n["slug"])
+    if key:
+        return key["title"]
     name = seo_name(n)
     for suffix in (" Official Number", " Official"):
         title = f"{n['number']} {name}{suffix} | CallCheck"
@@ -278,6 +548,9 @@ def number_seo_title(n: dict) -> str:
 
 
 def number_seo_description(n: dict) -> str:
+    key = KEY_PAGE_SEO.get(n["slug"])
+    if key:
+        return key["desc"]
     name = seo_name(n)
     hrs = compact_hours(n["hours"]["weekday"])
     head = f"{n['number']} is the {name} official line: "
@@ -497,8 +770,15 @@ def weekend_answer(n: dict) -> str:
 
 
 def faq_with_weekend(n: dict) -> list[dict]:
-    """Add the weekend question without duplicating a weekend question already there."""
+    """Add the weekend question without duplicating a weekend question already there.
+
+    A key page's live-person question leads the list, because "talk to a live person"
+    is the reason most of these pages are opened.
+    """
     faq = [dict(f) for f in n["faq"]]
+    key_faq = KEY_PAGE_SEO.get(n["slug"], {}).get("faq")
+    if key_faq:
+        faq.insert(0, dict(key_faq))
     idx = next((i for i, f in enumerate(faq)
                 if re.search(r"saturday|sunday|weekend|holiday", f["q"], re.I)), None)
     if idx is None:
@@ -1167,8 +1447,9 @@ def reach_human_block(n: dict, cat: dict, root: str, human_html: str) -> str:
                           for g in guide_links
                       )
                       + ".</p>")
+    heading = KEY_PAGE_SEO.get(n["slug"], {}).get("h2", "Skip the hold: reach a human faster")
     return f"""<section class="content-block" id="skip-hold">
-        <h2>Skip the hold: reach a human faster</h2>
+        <h2>{esc(heading)}</h2>
         <p class="muted">The shortcuts below are the ones this page could confirm; where a line publishes no shortcut,
         the page says so rather than guessing a keypad sequence. Say the topic first, then ask for a representative if
         the menu loops.</p>
@@ -1179,6 +1460,67 @@ def reach_human_block(n: dict, cat: dict, root: str, human_html: str) -> str:
         <p class="hours-note">Quiet and busy windows are a general tendency across call centres in this sector, not
         wait times that {esc(n['name'])} publishes. The hours table is the published schedule; this is judgement.</p>
         {links_html}
+      </section>"""
+
+
+# ---------------------------------------------------------------- related-number cluster
+
+# Key customer-service lines cross-linked at the bottom of every detail page:
+# the same sector in the same country plus these core lines. They keep a visitor
+# who did not find their answer on one number from leaving after a single page.
+KEY_CLUSTER_US = [
+    "irs-1-800-829-1040", "ssa-1-800-772-1213", "medicare-1-800-633-4227",
+    "usps-1-800-275-8777", "ups-1-800-742-5877", "fedex-1-800-463-3339",
+    "chase-1-800-935-9935", "bank-of-america-1-800-432-1000", "wells-fargo-1-800-869-3557",
+    "citibank-1-800-374-9700", "capital-one-1-800-227-4825", "american-express-1-800-528-4800",
+    "amazon-us-1-888-280-4331", "apple-support-us-1-800-275-2273", "walmart-1-800-925-6278",
+    "att-1-800-331-0500", "verizon-1-800-922-0204", "t-mobile-1-800-937-8997",
+    "xfinity-1-800-934-6489", "geico-1-800-841-3000",
+]
+KEY_CLUSTER_CA = [
+    "cra-1-800-959-8281", "service-canada-1-800-622-6232", "canada-post-1-866-607-6301",
+    "td-canada-trust-1-866-222-3456", "rbc-1-800-769-2511", "scotiabank-1-800-472-6842",
+    "rogers-1-888-764-3771", "bell-1-800-667-0123", "amazon-canada-1-877-586-3230",
+    "apple-support-canada-1-800-263-3394", "air-canada-1-888-247-2262",
+]
+
+
+def cluster_chip(x: dict, root: str) -> str:
+    return (f'<a class="shortcut-link" href="{root}/{path_for(x["slug"])}">'
+            f'<span class="shortcut-name">{esc(seo_name(x))}</span>'
+            f'<span class="shortcut-num">{esc(local_number(x["number"]))}</span></a>')
+
+
+def related_cluster(data: dict, n: dict, cat: dict, root: str) -> str:
+    """Bottom-of-page cluster: same-sector lines, then the key lines of that country."""
+    by_slug = {x["slug"]: x for x in data["numbers"]}
+    country = n["country"]
+    same = [x for x in data["numbers"]
+            if x["category"] == n["category"] and x["country"] == country and x["slug"] != n["slug"]]
+    same.sort(key=lambda x: (not x.get("popular"), x["name"]))
+    same = same[:8]
+    shown = {x["slug"] for x in same} | {n["slug"]}
+    key_slugs = KEY_CLUSTER_US if country == "US" else KEY_CLUSTER_CA
+    keys = [by_slug[s] for s in key_slugs if s in by_slug and s not in shown]
+
+    groups: list[tuple[str, list[dict]]] = []
+    if same:
+        groups.append((f"More {cat['name']} numbers in {COUNTRY_IN[country]}", same))
+    if keys:
+        groups.append((f"Key {COUNTRY_ADJ[country]} customer service numbers", keys))
+    groups_html = "".join(
+        f'<div class="shortcut-group"><h3 class="shortcut-group-title">{esc(title)}</h3>'
+        f'<div class="shortcut-links">{"".join(cluster_chip(x, root) for x in items)}</div></div>'
+        for title, items in groups
+    )
+    cat_count = sum(1 for x in data["numbers"] if x["category"] == n["category"])
+    return f"""<section class="content-block" id="related-numbers">
+        <h2>Related customer service numbers</h2>
+        <p class="muted">The lines people check next: other official numbers in the same sector, and the
+        key customer service numbers in the same country. Each opens the published number, its hours
+        and the scam check.</p>
+        <div class="shortcut-groups">{groups_html}</div>
+        <p class="hours-note">Browse all <a href="{root}/category/{cat['slug']}/">{cat_count} {esc(cat['name'])} numbers</a> or the <a href="{root}/directory.html">full directory of {len(data['numbers'])} support lines</a>.</p>
       </section>"""
 
 
@@ -1406,6 +1748,8 @@ def build_number(data: dict, n: dict) -> str:
         <h2>Frequently asked</h2>
         <div class="faq-list">{faq_html}</div>
       </section>
+
+      {related_cluster(data, n, cat, root)}
 
       <section class="content-block" id="source">
         <h2>Source and last verified</h2>

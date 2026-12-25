@@ -5,10 +5,15 @@ support number each company or agency publishes, the hours that line is actually
 why it tends to call, how to reach a person, and the impersonation patterns that reuse the
 same brand.
 
-- **84 numbers**, 30 in Canada and 54 in the United States, across seven categories.
-- **12 original guides**: toll-free prefixes, scam vs. legit, CRA/IRS red flags, phone menus,
-  calling back an unknown number, reporting scams, blocking robocalls, delivery and bank
-  smishing, unknown area codes, call timing, billing disputes and caller ID spoofing.
+- **140 numbers**, 30 in Canada and 110 in the United States, across seven categories.
+- **16 original guides**: four complete-guide hubs (US bank fraud lines, Canadian bank and CRA
+  numbers, US delivery scams, toll-free 1-800/888 scam check) plus toll-free prefixes, scam vs.
+  legit, CRA/IRS red flags, phone menus, calling back an unknown number, reporting scams,
+  blocking robocalls, delivery and bank smishing, unknown area codes, call timing, billing
+  disputes and caller ID spoofing.
+- The biggest US lines carry a hand-written title, meta description and live-person FAQ
+  (`KEY_PAGE_SEO` in `build.py`), and every number page ends with a **related-number cluster**
+  (same sector, then the key customer-service lines of the same country).
 - Each number page adds a **calling-time block**: the sector pattern for quiet and busy
   windows (labelled as a tendency, never as a published wait time), one note about that
   line's own queue, three practical tips and links to the guides that cover it.
@@ -28,7 +33,7 @@ python3 build.py
 ```
 
 `build.py` reads `data/numbers.json` and `guides_en.py` and regenerates the home page, category
-pages, 84 number pages, the guide pages, `sitemap.xml`, `robots.txt` and `404.html`.
+pages, 140 number pages, the guide pages, `sitemap.xml`, `robots.txt` and `404.html`.
 
 ## Layout
 
@@ -36,12 +41,13 @@ pages, 84 number pages, the guide pages, `sitemap.xml`, `robots.txt` and `404.ht
 index.html                 home + search
 category/{slug}/           seven category listings
 number/{slug}/             one page per support number
-guide/{slug}/              twelve guides
+guide/{slug}/              sixteen guides (four complete-guide hubs + twelve practical guides)
 about / contact / terms / privacy / 404
 assets/style.css, app.js   design and the country/category/search filters
-data/numbers.json          the 84 entries, each with hours, menu notes and a timing block
+data/numbers.json          the 140 entries, each with hours, menu notes and a timing block
 guides_en.py               guide copy (first batch)
 guides_en_extra.py         guide copy (second batch)
+guides_en_hub.py           complete-guide hubs (comparison tables)
 ```
 
 ## Disclaimer
